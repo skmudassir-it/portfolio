@@ -6,8 +6,7 @@ import ScrollToTop from './components/ScrollToTop';
 import Home from './pages/Home';
 
 // Route-level code splitting — each page loads its own JS chunk
-const TechDetail = lazy(() => import('./pages/TechDetail'));
-const SkillDetail = lazy(() => import('./pages/SkillDetail'));
+const About = lazy(() => import('./pages/About'));
 const Resume = lazy(() => import('./pages/Resume'));
 const Education = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Education })));
 const Experience = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Experience })));
@@ -16,6 +15,8 @@ const Publication = lazy(() => import('./pages/OtherPages').then(m => ({ default
 const Projects = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Projects })));
 const Certifications = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Certifications })));
 const Contact = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Contact })));
+const SapBtp = lazy(() => import('./pages/SapBtp').then(m => ({ default: m.SapBtp })));
+const SapBtpDetail = lazy(() => import('./pages/SapBtp').then(m => ({ default: m.SapBtpDetail })));
 
 // Loading fallback
 const PageLoader = () => (
@@ -34,8 +35,9 @@ function App() {
                     <Suspense fallback={<PageLoader />}>
                         <Routes>
                             <Route path="/" element={<Home />} />
-                            <Route path="/tech/:slug" element={<TechDetail />} />
-                            <Route path="/skill/:slug" element={<SkillDetail />} />
+                            <Route path="/about" element={<About />} />
+                            <Route path="/sap-btp" element={<SapBtp />} />
+                            <Route path="/sap-btp/:slug" element={<SapBtpDetail />} />
                             <Route path="/education" element={<Education />} />
                             <Route path="/experience" element={<Experience />} />
                             <Route path="/experience/:slug" element={<ExperienceDetail />} />
@@ -44,6 +46,7 @@ function App() {
                             <Route path="/certifications" element={<Certifications />} />
                             <Route path="/contact" element={<Contact />} />
                             <Route path="/resume" element={<Resume />} />
+                            <Route path="*" element={<Home />} />
                         </Routes>
                     </Suspense>
                 </main>

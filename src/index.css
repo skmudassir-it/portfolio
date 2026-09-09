@@ -12,33 +12,33 @@ body {
   @apply bg-light text-dark font-outfit antialiased selection:bg-primary/30 selection:text-white;
   margin: 0;
   min-height: 100vh;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="1" cy="1" r="1" fill="rgba(148,163,184,0.07)"/></svg>');
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="1" cy="1" r="1" fill="rgba(159,179,200,0.06)"/></svg>');
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* ===== LIGHT THEME OVERRIDES ===== */
 body.light-theme {
   color-scheme: light;
-  background-color: #f8fafc;
-  color: #1e293b;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="1" cy="1" r="1" fill="rgba(100,116,139,0.08)"/></svg>');
+  background-color: #f5f8fc;
+  color: #0b2545;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><circle cx="1" cy="1" r="1" fill="rgba(10,110,209,0.06)"/></svg>');
 }
 
 body.light-theme .glass-morphism {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(15, 23, 42, 0.08);
-  box-shadow: 0 8px 32px -6px rgba(2, 6, 23, 0.1);
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(10, 110, 209, 0.10);
+  box-shadow: 0 8px 32px -6px rgba(7, 26, 51, 0.10);
 }
 
 body.light-theme .btn-secondary {
   background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(15, 23, 42, 0.15);
-  color: #1e293b;
+  border-color: rgba(10, 110, 209, 0.18);
+  color: #0b2545;
 }
 
 body.light-theme .gradient-border {
-  background: linear-gradient(#f8fafc, #f8fafc) padding-box,
-    linear-gradient(135deg, rgba(99,102,241,0.5), rgba(219,39,119,0.4), rgba(6,182,212,0.5)) border-box;
+  background: linear-gradient(#f5f8fc, #f5f8fc) padding-box,
+    linear-gradient(135deg, rgba(10,110,209,0.5), rgba(0,176,160,0.4), rgba(0,168,224,0.5)) border-box;
   border: 1px solid transparent;
 }
 
@@ -70,7 +70,7 @@ body.light-theme .gradient-border {
 /* Gradient border cards */
 .gradient-border {
   position: relative;
-  background: linear-gradient(#0f172a, #0f172a) padding-box,
-    linear-gradient(135deg, rgba(129,140,248,0.5), rgba(244,114,182,0.4), rgba(34,211,238,0.5)) border-box;
+  background: linear-gradient(#071A33, #071A33) padding-box,
+    linear-gradient(135deg, rgba(10,110,209,0.5), rgba(0,176,160,0.4), rgba(0,168,224,0.5)) border-box;
   border: 1px solid transparent;
 }

@@ -6,19 +6,19 @@ import App from './App'
 import './index.css'
 import { ThemeProvider, useThemeMode } from './theme/ThemeContext'
 
-// Dark AI/ML engineer theme
+// Dark SAP consultant theme — professional enterprise blue
 const darkTheme = createTheme({
     palette: {
         mode: 'dark',
-        primary: { main: '#818cf8', dark: '#6366f1' },
-        secondary: { main: '#f472b6', dark: '#ec4899' },
+        primary: { main: '#2f8be0', dark: '#0A6ED1' },
+        secondary: { main: '#00B0A0', dark: '#00857A' },
         background: {
-            default: '#0f172a',
+            default: '#071A33',
             paper: 'rgba(255,255,255,0.04)',
         },
         text: {
-            primary: '#f1f5f9',
-            secondary: '#94a3b8',
+            primary: '#EAF1FA',
+            secondary: '#9FB3C8',
         },
     },
     typography: {
@@ -41,15 +41,15 @@ const darkTheme = createTheme({
 const lightTheme = createTheme({
     palette: {
         mode: 'light',
-        primary: { main: '#6366f1', dark: '#4f46e5' },
-        secondary: { main: '#db2777', dark: '#be185d' },
+        primary: { main: '#0A6ED1', dark: '#0759A8' },
+        secondary: { main: '#00857A', dark: '#00665e' },
         background: {
-            default: '#f8fafc',
+            default: '#f5f8fc',
             paper: '#ffffff',
         },
         text: {
-            primary: '#1e293b',
-            secondary: '#64748b',
+            primary: '#0b2545',
+            secondary: '#45607a',
         },
     },
     typography: {

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Download, Printer, Mail, Phone, MapPin, Linkedin, Globe, ExternalLink } from 'lucide-react';
-import { experienceData } from './OtherPages';
+import { experienceData } from '../data/content';
 
 const Resume = () => {
     const handlePrint = () => {
@@ -8,75 +8,48 @@ const Resume = () => {
     };
 
     const handleDownload = () => {
-        // Since we don't have a static PDF, we'll trigger the print dialog which allows "Save as PDF"
         window.print();
     };
 
     const education = [
-        {
-            degree: "Masters in Information Technology Management",
-            school: "Indiana Wesleyan University",
-            period: "Jan 2023 - Dec 2024",
-            location: "USA"
-        },
-        {
-            degree: "MSc Datascience",
-            school: "Chandigarh University",
-            period: "Aug 2021 - Apr 2023",
-            location: "India"
-        },
-        {
-            degree: "BE Mechanical Engineering",
-            school: "Muffakham Jah College of Engg and Tech",
-            period: "May 2014 - May 2017",
-            location: "India"
-        }
+        { degree: "Masters in Information Technology Management", school: "Indiana Wesleyan University", period: "Jan 2023 - Dec 2024", location: "USA" },
+        { degree: "MSc Data Science", school: "Chandigarh University", period: "Aug 2021 - Apr 2023", location: "India" },
+        { degree: "BE Mechanical Engineering", school: "Muffakham Jah College of Engg and Tech", period: "May 2014 - May 2017", location: "India" }
     ];
 
     const skills = [
-        "Python (FastAPI/Flask)", "TypeScript / Node.js", "React / Next.js", "PostgreSQL", "MongoDB", "Redis",
-        "Machine Learning", "Deep Learning / NLP", "Data Pipelines / ETL", "Docker", "Kubernetes", "AWS", "GCP",
-        "CI/CD", "Nginx / Traefik", "OAuth2 / SSO", "N8N Automation", "Shopify", "WordPress"
+        "SAP BTP", "S/4HANA", "Integration Suite (CPI)", "Fiori / SAPUI5", "SAP CAP", "ABAP Cloud",
+        "SAP Build", "Analytics Cloud", "Datasphere", "SAP HANA", "SuccessFactors", "Ariba",
+        "API Management", "Event Mesh", "Process Automation", "AWS", "Azure DevOps"
     ];
 
     const coreCompetencies = [
-        { title: "Client Delivery & Deployment", value: 95 },
-        { title: "Business Growth Strategy", value: 90 },
-        { title: "ROI & Revenue Impact", value: 88 },
-        { title: "Enterprise Integration", value: 86 },
-        { title: "Stakeholder Communication", value: 93 },
+        { title: "SAP BTP Architecture", value: 95 },
+        { title: "Integration & APIs", value: 92 },
+        { title: "Process Automation", value: 90 },
+        { title: "Data & Analytics", value: 88 },
+        { title: "Client Delivery", value: 94 },
     ];
 
     return (
         <div className="min-h-screen bg-white/5 pt-32 pb-20 px-4 sm:px-6 lg:px-8 print:pt-0 print:pb-0">
             {/* Action Buttons - Hidden when printing */}
             <div className="max-w-5xl mx-auto mb-8 flex justify-end gap-4 print:hidden">
-                <button
-                    onClick={handleDownload}
-                    className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full font-bold hover:bg-primary/90 transition-all shadow-lg"
-                >
+                <button onClick={handleDownload} className="flex items-center gap-2 px-6 py-3 bg-primary text-white rounded-full font-bold hover:bg-primary/90 transition-all shadow-lg">
                     <Download size={20} /> Download PDF
                 </button>
-                <button
-                    onClick={handlePrint}
-                    className="flex items-center gap-2 px-6 py-3 bg-dark text-white rounded-full font-bold hover:bg-dark/90 transition-all shadow-lg"
-                >
+                <button onClick={handlePrint} className="flex items-center gap-2 px-6 py-3 bg-dark text-white rounded-full font-bold hover:bg-dark/90 transition-all shadow-lg">
                     <Printer size={20} /> Print Resume
                 </button>
             </div>
 
-            {/* Resume Content */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="max-w-5xl mx-auto bg-white/5 shadow-2xl rounded-[32px] overflow-hidden border border-white/10 print:shadow-none print:rounded-none print:border-none"
-            >
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-5xl mx-auto bg-white/5 shadow-2xl rounded-[32px] overflow-hidden border border-white/10 print:shadow-none print:rounded-none print:border-none">
                 {/* Header Section */}
                 <div className="bg-dark text-white p-12 print:p-8">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                         <div className="text-center md:text-left">
                             <h1 className="text-5xl font-black mb-2 tracking-tight">MUDASSIR <span className="text-primary italic">SHAIK</span></h1>
-                            <h2 className="text-2xl font-bold text-primary/80 mb-6">Forward Deployed Engineer · AI/ML · Cloud</h2>
+                            <h2 className="text-2xl font-bold text-primary/80 mb-6">SAP Consultant · SAP BTP Specialist</h2>
                             <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm opacity-80">
                                 <span className="flex items-center gap-2"><Mail size={16} className="text-primary" /> skmudassir.it@gmail.com</span>
                                 <span className="flex items-center gap-2"><Phone size={16} className="text-primary" /> +1-(901)-415-0779</span>
@@ -90,20 +63,18 @@ const Resume = () => {
                         </div>
                     </div>
                     <p className="mt-8 text-dark-light text-sm leading-relaxed max-w-3xl print:text-[10px]">
-                        Forward Deployed Engineer with 10+ years across full-stack development, data engineering,
-                        cloud infrastructure and AI/ML. I embed with clients to design, build and ship production-grade
-                        systems — backend APIs, data pipelines, enterprise integrations and automated workflows —
-                        measuring success in deployments shipped, revenue enabled, and businesses scaled. 84+ projects,
-                        26+ live client sites, 6 cloud certifications.
+                        SAP Consultant with 10+ years across enterprise systems, integration and analytics. I help organizations
+                        modernize their SAP landscape using SAP Business Technology Platform — S/4HANA migrations, Integration Suite,
+                        Fiori application development and process automation — measuring success in process efficiency, integration
+                        speed and business ROI.
                     </p>
                 </div>
 
                 <div className="p-12 print:p-8 grid grid-cols-1 lg:grid-cols-3 gap-12">
                     {/* Left Column - Experience & Education */}
                     <div className="lg:col-span-2 space-y-12">
-                        {/* Experience */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-primary rounded-full"></span>
                                 PROFESSIONAL EXPERIENCE
                             </h3>
@@ -111,7 +82,7 @@ const Resume = () => {
                                 {experienceData.map((exp, idx) => (
                                     <div key={idx} className="relative pl-8 border-l-2 border-primary/20">
                                         <div className="absolute -left-[11px] top-0 w-5 h-5 bg-white/5 border-4 border-primary rounded-full" />
-                                        <div className="flex justify-between items-start mb-2">
+                                        <div className="flex justify-between items-start mb-2 flex-wrap gap-2">
                                             <h4 className="text-xl font-bold text-dark">{exp.role}</h4>
                                             <span className="text-xs font-black bg-primary/10 text-primary px-3 py-1 rounded-full">{exp.period}</span>
                                         </div>
@@ -128,9 +99,8 @@ const Resume = () => {
                             </div>
                         </section>
 
-                        {/* Education */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-nowrap">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-secondary rounded-full"></span>
                                 EDUCATION
                             </h3>
@@ -153,11 +123,10 @@ const Resume = () => {
 
                     {/* Right Column - Skills & More */}
                     <div className="space-y-12">
-                        {/* Skills */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-primary rounded-full"></span>
-                                TECH STACK
+                                SAP TECH STACK
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 {skills.map((skill, idx) => (
@@ -168,9 +137,8 @@ const Resume = () => {
                             </div>
                         </section>
 
-                        {/* Core Competencies */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-primary rounded-full"></span>
                                 CORE COMPETENCIES
                             </h3>
@@ -182,68 +150,45 @@ const Resume = () => {
                                             <span className="text-primary">{c.value}%</span>
                                         </div>
                                         <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                                            <div
-                                                className="h-full rounded-full"
-                                                style={{
-                                                    width: `${c.value}%`,
-                                                    background: idx % 2 === 0
-                                                        ? 'linear-gradient(90deg, #818cf8, #22d3ee)'
-                                                        : 'linear-gradient(90deg, #f472b6, #818cf8)'
-                                                }}
-                                            />
+                                            <div className="h-full rounded-full" style={{ width: `${c.value}%`, background: idx % 2 === 0 ? 'linear-gradient(90deg, #0A6ED1, #00A8E0)' : 'linear-gradient(90deg, #00B0A0, #0A6ED1)' }} />
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         </section>
 
-                        {/* Certifications (Brief) */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-secondary rounded-full"></span>
                                 TOP CERTIFICATIONS
                             </h3>
                             <ul className="space-y-4">
-                                <li className="text-sm font-bold text-dark flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-secondary rounded-full" />
-                                    AWS Certified Developer
-                                </li>
-                                <li className="text-sm font-bold text-dark flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-secondary rounded-full" />
-                                    Azure DevOps Engineer Expert
-                                </li>
-                                <li className="text-sm font-bold text-dark flex items-center gap-2">
-                                    <div className="w-2 h-2 bg-secondary rounded-full" />
-                                    Google Python Automation
-                                </li>
+                                <li className="text-sm font-bold text-dark flex items-center gap-2"><div className="w-2 h-2 bg-secondary rounded-full" />SAP BTP (SAP Learning — in progress)</li>
+                                <li className="text-sm font-bold text-dark flex items-center gap-2"><div className="w-2 h-2 bg-secondary rounded-full" />AWS Certified Developer</li>
+                                <li className="text-sm font-bold text-dark flex items-center gap-2"><div className="w-2 h-2 bg-secondary rounded-full" />Azure DevOps Engineer Expert</li>
+                                <li className="text-sm font-bold text-dark flex items-center gap-2"><div className="w-2 h-2 bg-secondary rounded-full" />Oracle Agentic AI Associate</li>
                             </ul>
                         </section>
 
-                        {/* Languages */}
                         <section>
-                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3">
+                            <h3 className="text-2xl font-black mb-8 flex items-center gap-3 text-dark">
                                 <span className="w-8 h-1.5 bg-primary rounded-full"></span>
                                 LANGUAGES
                             </h3>
                             <div className="space-y-2">
                                 <div className="flex justify-between text-sm font-bold">
-                                    <span>English</span>
+                                    <span className="text-dark">English</span>
                                     <span className="text-primary">Professional</span>
                                 </div>
-                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                                    <div className="h-full bg-primary" style={{ width: '95%' }} />
-                                </div>
+                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div className="h-full bg-primary" style={{ width: '95%' }} /></div>
                                 <div className="flex justify-between text-sm font-bold mt-4">
-                                    <span>Hindi / Urdu</span>
+                                    <span className="text-dark">Hindi / Urdu</span>
                                     <span className="text-primary">Native</span>
                                 </div>
-                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
-                                    <div className="h-full bg-primary" style={{ width: '100%' }} />
-                                </div>
+                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div className="h-full bg-primary" style={{ width: '100%' }} /></div>
                             </div>
                         </section>
 
-                        {/* QR Code / Portfolio Link */}
                         <div className="p-6 bg-primary/5 rounded-2xl border border-primary/10 text-center">
                             <p className="text-xs font-black text-primary uppercase tracking-widest mb-2">View Portfolio Online</p>
                             <a href="https://skmudassir.in" className="text-sm font-bold text-dark hover:text-primary transition-colors flex items-center justify-center gap-2">
@@ -253,9 +198,8 @@ const Resume = () => {
                     </div>
                 </div>
 
-                {/* Footer */}
                 <div className="p-8 text-center text-dark-light/50 text-[10px] border-t border-gray-50 uppercase tracking-[0.2em] print:block">
-                    Generated by Mudassir's Personal Portfolio • {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    Mudassir Shaik — SAP Consultant · SAP BTP Specialist • {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </div>
             </motion.div>
         </div>

@@ -12,16 +12,19 @@ const Footer = () => {
                             <h3 className="text-2xl font-bold text-gradient">MUDASSIR</h3>
                         </div>
                         <p className="text-dark-light">
-                            Creative developer focused on building immersive digital experiences that combine design and technology.
+                            SAP Consultant specializing in SAP Business Technology Platform — helping enterprises
+                            integrate, automate and modernize with S/4HANA, Integration Suite, Fiori and Analytics Cloud.
                         </p>
                     </div>
                     <div>
                         <h4 className="text-lg font-semibold mb-4 text-dark">Quick Links</h4>
                         <ul className="space-y-2">
                             <li><Link to="/" className="text-dark-light hover:text-primary transition-colors">Home</Link></li>
+                            <li><Link to="/about" className="text-dark-light hover:text-primary transition-colors">About</Link></li>
+                            <li><Link to="/sap-btp" className="text-dark-light hover:text-primary transition-colors">SAP BTP</Link></li>
                             <li><Link to="/projects" className="text-dark-light hover:text-primary transition-colors">Projects</Link></li>
-                            <li><Link to="/certifications" className="text-dark-light hover:text-primary transition-colors">Certifications</Link></li>
                             <li><Link to="/experience" className="text-dark-light hover:text-primary transition-colors">Experience</Link></li>
+                            <li><Link to="/certifications" className="text-dark-light hover:text-primary transition-colors">Certifications</Link></li>
                         </ul>
                     </div>
                     <div>
@@ -38,7 +41,7 @@ const Footer = () => {
                                     <Twitter size={18} />
                                 </a>
                             </div>
-                            <Link to="/resume" className="inline-block bg-gradient-to-r from-primary via-secondary to-accent text-slate-950 px-6 py-2 rounded-full font-bold hover:brightness-110 transition-all shadow-glow text-center max-w-[150px]">
+                            <Link to="/resume" className="inline-block bg-gradient-to-r from-primary via-secondary to-accent text-white px-6 py-2 rounded-full font-bold hover:brightness-110 transition-all shadow-glow text-center max-w-[150px]">
                                 E-Resume
                             </Link>
                         </div>
