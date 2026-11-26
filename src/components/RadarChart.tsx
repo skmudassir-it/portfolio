@@ -38,7 +38,7 @@ const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: numbe
 
     return (
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="FDE skill radar chart">
+            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Engineering skill radar chart">
                 {/* grid rings */}
                 {[0.25, 0.5, 0.75, 1].map((f) => (
                     <polygon
