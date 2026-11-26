@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import { Box, Typography, Card, Chip, Button } from '@mui/material';
 import { ArrowRight, ExternalLink, ChevronRight } from 'lucide-react';
 import { flagshipSystems } from '../../data/flagship';
-import { useThemeMode } from '../../theme/ThemeContext';
 
 const FlagshipShowcase = () => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
-    const cardBg = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.04)';
-    const cardBorder = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)';
+    const cardBg = 'rgba(255,255,255,0.85)';
+    const cardBorder = 'rgba(15,23,42,0.1)';
 
     return (
         <Box component="section" sx={{ position: 'relative', zIndex: 1, py: 8, px: 2 }}>
@@ -20,7 +17,7 @@ const FlagshipShowcase = () => {
                             Flagship Systems
                         </Typography>
                         <Typography variant="h3" sx={{ fontWeight: 800 }}>
-                            Products I <Box component="span" sx={{ background: 'linear-gradient(135deg,#818cf8,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Architected & Built</Box>
+                            Products I <Box component="span" sx={{ background: 'linear-gradient(135deg,#4f46e5,#0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Architected & Built</Box>
                         </Typography>
                         <Typography sx={{ color: 'text.secondary', mt: 1.5 }}>
                             Full-stack products designed from the data model up, with documented architecture, workflows and database design.
@@ -58,7 +55,7 @@ const FlagshipShowcase = () => {
                                     {/* mini architecture strip */}
                                     <Box sx={{
                                         display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 0.5, p: 1.25, mb: 2.5, borderRadius: 2,
-                                        fontFamily: 'monospace', border: `1px dashed ${cardBorder}`, bgcolor: isLight ? 'rgba(248,250,252,0.8)' : 'rgba(2,6,23,0.4)',
+                                        fontFamily: 'monospace', border: `1px dashed ${cardBorder}`, bgcolor: 'rgba(248,250,252,0.8)',
                                     }}>
                                         {s.architecture.tiers.map((t, i) => (
                                             <Box key={t.label} sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -72,13 +69,13 @@ const FlagshipShowcase = () => {
 
                                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 3 }}>
                                         {s.stack.slice(0, 6).map((t) => (
-                                            <Chip key={t} label={t} size="small" sx={{ fontSize: '0.68rem', fontWeight: 600, color: 'text.secondary', bgcolor: isLight ? 'rgba(15,23,42,0.05)' : 'rgba(255,255,255,0.06)' }} />
+                                            <Chip key={t} label={t} size="small" sx={{ fontSize: '0.68rem', fontWeight: 600, color: 'text.secondary', bgcolor: 'rgba(15,23,42,0.05)' }} />
                                         ))}
                                     </Box>
 
                                     <Box sx={{ display: 'flex', gap: 1.5, mt: 'auto', flexWrap: 'wrap' }}>
                                         <Button component={Link} to={`/architecture?system=${s.slug}`} variant="contained" endIcon={<ArrowRight size={16} />}
-                                            sx={{ background: s.gradient, color: '#0f172a', fontWeight: 800, borderRadius: 3 }}>
+                                            sx={{ background: s.gradient, color: '#ffffff', fontWeight: 800, borderRadius: 3 }}>
                                             Architecture & Data Model
                                         </Button>
                                         <Button href={s.url} target="_blank" rel="noopener noreferrer" variant="outlined" endIcon={<ExternalLink size={15} />}

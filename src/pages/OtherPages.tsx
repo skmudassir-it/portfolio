@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { Card, CardContent, Chip, Box, Typography, Button } from '@mui/material';
 
 const PageHeader = ({ title, subtitle }: { title: string; subtitle: string }) => (
-    <div className="relative pt-32 pb-20 px-4 bg-light overflow-hidden">
+    <div className="relative pt-32 pb-20 px-4 bg-transparent overflow-hidden">
         {/* Decorative Orbs */}
         <div className="absolute top-0 right-[-10%] w-[30%] h-full bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute bottom-0 left-[-10%] w-[30%] h-full bg-secondary/5 rounded-full blur-[100px] pointer-events-none" />
@@ -28,7 +28,7 @@ const PageHeader = ({ title, subtitle }: { title: string; subtitle: string }) =>
 );
 
 export const Education = () => (
-    <div className="min-h-screen bg-light">
+    <div className="min-h-screen bg-transparent">
         <PageHeader title="Education" subtitle="My academic background and specialized certifications that shaped my technical foundation." />
         <section className="py-24 px-4 relative">
             <div className="max-w-5xl mx-auto space-y-12">
@@ -67,9 +67,9 @@ export const Education = () => (
                         initial={{ opacity: 0, x: idx % 2 === 0 ? -20 : 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className={`glass-morphism p-10 rounded-[32px] border-l-[6px] ${edu.color} hover:bg-white/5/80 transition-all duration-500 shadow-sm flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left`}
+                        className={`glass-morphism p-10 rounded-[32px] border-l-[6px] ${edu.color} hover:bg-white/70/80 transition-all duration-500 shadow-sm flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left`}
                     >
-                        <div className="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-white/5 rounded-3xl p-4 flex items-center justify-center shadow-sm border border-black/5 overflow-hidden">
+                        <div className="w-24 h-24 md:w-32 md:h-32 flex-shrink-0 bg-white/70 rounded-3xl p-4 flex items-center justify-center shadow-sm border border-black/5 overflow-hidden">
                             <img src={edu.image} alt={edu.school} className="max-w-full max-h-full object-contain hover:scale-110 transition-transform duration-500" />
                         </div>
                         <div className="flex-grow w-full">
@@ -246,7 +246,7 @@ const TestimonialCard = ({ quote, author, relation, title }: { quote: string, au
 );
 
 export const Experience = () => (
-    <div className="min-h-screen bg-light">
+    <div className="min-h-screen bg-transparent">
         <PageHeader title="Experience" subtitle="A professional journey driven by innovation, problem-solving, and a commitment to excellence in engineering." />
         <section className="py-24 px-4 overflow-hidden">
             <div className="max-w-7xl mx-auto">
@@ -260,8 +260,8 @@ export const Experience = () => (
                             transition={{ delay: i * 0.1 }}
                         >
                             <Link to={`/experience/${exp.slug}`} className="group block h-full">
-                                <div className={`glass-morphism p-10 rounded-[40px] border-l-[6px] ${exp.color} hover:bg-white/5/80 transition-all duration-500 h-full flex flex-col items-center text-center shadow-sm`}>
-                                    <div className="w-24 h-24 md:w-32 md:h-32 bg-white/5 rounded-3xl p-5 flex items-center justify-center shadow-md mb-8 group-hover:scale-110 transition-transform duration-500 overflow-hidden">
+                                <div className={`glass-morphism p-10 rounded-[40px] border-l-[6px] ${exp.color} hover:bg-white/70/80 transition-all duration-500 h-full flex flex-col items-center text-center shadow-sm`}>
+                                    <div className="w-24 h-24 md:w-32 md:h-32 bg-white/70 rounded-3xl p-5 flex items-center justify-center shadow-md mb-8 group-hover:scale-110 transition-transform duration-500 overflow-hidden">
                                         <img src={exp.image} alt={exp.company} className="max-w-full max-h-full object-contain" />
                                     </div>
                                     <h3 className="text-2xl md:text-3xl font-black mb-3 text-dark group-hover:text-primary transition-colors">{exp.role}</h3>
@@ -269,7 +269,7 @@ export const Experience = () => (
                                     <p className="text-xs text-primary font-black uppercase tracking-[0.2em] mb-8">{exp.domain}</p>
 
                                     <div className="mt-auto pt-6 border-t border-black/5 w-full flex flex-col items-center">
-                                        <span className="px-6 py-2 rounded-full bg-white/5 text-xs font-black uppercase tracking-widest text-dark/70 mb-4">
+                                        <span className="px-6 py-2 rounded-full bg-white/70 text-xs font-black uppercase tracking-widest text-dark/70 mb-4">
                                             {exp.period}
                                         </span>
                                         <div className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -283,7 +283,7 @@ export const Experience = () => (
                 </div>
 
                 {/* Academic/General Recommendations */}
-                <div className="max-w-4xl mx-auto pt-20 border-t border-white/10">
+                <div className="max-w-4xl mx-auto pt-20 border-t border-slate-200/80">
                     <h2 className="text-4xl font-black text-center mb-16">Voices of <span className="text-gradient">Mentors & Clients</span></h2>
                     <div className="grid grid-cols-1 gap-8">
                         {generalRecommendations.map((rec, i) => (
@@ -303,7 +303,7 @@ export const ExperienceDetail = () => {
     if (!exp) return <div className="pt-32 text-center text-2xl font-black">Experience not found</div>;
 
     return (
-        <div className="min-h-screen bg-light">
+        <div className="min-h-screen bg-transparent">
             <div className="relative pt-32 pb-20 px-4 overflow-hidden">
                 {/* Decor */}
                 <div className="absolute top-0 right-0 w-[40%] h-full bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
@@ -317,7 +317,7 @@ export const ExperienceDetail = () => {
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
-                            className="w-40 h-40 md:w-56 md:h-56 bg-white/5 rounded-[40px] p-8 flex items-center justify-center shadow-xl border border-black/5"
+                            className="w-40 h-40 md:w-56 md:h-56 bg-white/70 rounded-[40px] p-8 flex items-center justify-center shadow-xl border border-black/5"
                         >
                             <img src={exp.image} alt={exp.company} className="max-w-full max-h-full object-contain" />
                         </motion.div>
@@ -329,7 +329,7 @@ export const ExperienceDetail = () => {
                             <h1 className="text-4xl md:text-7xl font-black mb-6 text-dark tracking-tight leading-tight">{exp.role}</h1>
                             <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">{exp.company}</h2>
                             <div className="flex flex-wrap gap-4 justify-center md:justify-start items-center">
-                                <span className="px-6 py-2 rounded-full bg-white/5 shadow-sm text-sm font-black uppercase tracking-widest text-dark/70">{exp.period}</span>
+                                <span className="px-6 py-2 rounded-full bg-white/70 shadow-sm text-sm font-black uppercase tracking-widest text-dark/70">{exp.period}</span>
                                 <span className="text-secondary font-black uppercase tracking-[0.2em] text-xs">{exp.domain}</span>
                             </div>
                         </motion.div>
@@ -367,7 +367,7 @@ export const ExperienceDetail = () => {
                             </h3>
                             <div className="flex flex-wrap gap-3 text-nowrap">
                                 {exp.tech.map((t, idx) => (
-                                    <span key={idx} className="px-4 py-2 glass-morphism text-dark-light text-sm font-bold rounded-xl border border-white/10 italic transition-all hover:border-primary/50 hover:bg-white/5">
+                                    <span key={idx} className="px-4 py-2 glass-morphism text-dark-light text-sm font-bold rounded-xl border border-slate-200/80 italic transition-all hover:border-primary/50 hover:bg-white/70">
                                         {t}
                                     </span>
                                 ))}
@@ -377,7 +377,7 @@ export const ExperienceDetail = () => {
 
                     {/* Role Specific Recommendations */}
                     {exp.recommendations && (
-                        <div className="mt-20 pt-20 border-t border-white/10">
+                        <div className="mt-20 pt-20 border-t border-slate-200/80">
                             <h3 className="text-3xl font-bold mb-12">Colleague Recommendations</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 {exp.recommendations.map((rec, i) => (
@@ -413,7 +413,7 @@ export const Publication = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-light">
+        <div className="min-h-screen bg-transparent">
             <PageHeader title="Publications" subtitle="Contributing to the global knowledge base through technical research and engineering analysis." />
             <section className="py-24 px-4">
                 <div className="max-w-5xl mx-auto space-y-12">
@@ -423,13 +423,13 @@ export const Publication = () => {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className={`glass-morphism p-10 rounded-[40px] border-l-[6px] ${pub.color} hover:bg-white/5/80 transition-all duration-500 group flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left`}
+                            className={`glass-morphism p-10 rounded-[40px] border-l-[6px] ${pub.color} hover:bg-white/70/80 transition-all duration-500 group flex flex-col md:flex-row gap-10 items-center md:items-start text-center md:text-left`}
                         >
-                            <div className="w-32 h-32 md:w-48 md:h-48 flex-shrink-0 bg-white/5 rounded-3xl p-6 flex items-center justify-center shadow-md border border-black/5 overflow-hidden">
+                            <div className="w-32 h-32 md:w-48 md:h-48 flex-shrink-0 bg-white/70 rounded-3xl p-6 flex items-center justify-center shadow-md border border-black/5 overflow-hidden">
                                 <img src={pub.image} alt="Journal Logo" className="max-w-full max-h-full object-contain group-hover:scale-110 transition-transform duration-500" />
                             </div>
                             <div className="flex-grow">
-                                <span className="inline-block px-4 py-1 bg-white/5 text-primary text-xs font-black uppercase tracking-widest rounded-lg mb-4">{pub.publishedIn}</span>
+                                <span className="inline-block px-4 py-1 bg-white/70 text-primary text-xs font-black uppercase tracking-widest rounded-lg mb-4">{pub.publishedIn}</span>
                                 <h3 className="text-2xl md:text-3xl font-black mb-4 text-dark group-hover:text-primary transition-colors leading-tight">{pub.title}</h3>
                                 <p className="text-dark/60 mb-8 leading-relaxed font-medium text-lg">{pub.description}</p>
                                 <a href={pub.url} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2 px-8 py-3 text-sm">
@@ -1241,7 +1241,7 @@ export const Projects = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-light">
+        <div className="min-h-screen bg-transparent">
             <PageHeader title="Projects" subtitle="Engineering digital excellence across diverse platforms, from global e-commerce to custom CMS and non-profit portals." />
             <div className="px-4">
                 <Link to="/architecture" className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl glass-morphism px-6 py-5 hover:border-primary/50 transition-all group">
@@ -1267,19 +1267,19 @@ export const Projects = () => {
                         >
                             <Card variant="outlined" sx={{
                                 height: '100%', display: 'flex', flexDirection: 'column', borderRadius: 4,
-                                bgcolor: 'rgba(255,255,255,0.04)', borderColor: 'rgba(255,255,255,0.1)',
+                                bgcolor: 'rgba(255,255,255,0.7)', borderColor: 'rgba(15,23,42,0.08)',
                                 backdropFilter: 'blur(8px)', overflow: 'hidden',
                                 transition: 'all 0.3s',
                                 '&:hover': {
                                     transform: 'translateY(-6px)',
                                     borderColor: 'primary.main',
-                                    boxShadow: '0 12px 40px rgba(129,140,248,0.2)',
-                                    bgcolor: 'rgba(129,140,248,0.06)'
+                                    boxShadow: '0 12px 40px rgba(79, 70, 229,0.2)',
+                                    bgcolor: 'rgba(79, 70, 229,0.06)'
                                 }
                             }}>
                                 <Box sx={{
                                     height: 200, position: 'relative', overflow: 'hidden',
-                                    bgcolor: 'rgba(255,255,255,0.06)',
+                                    bgcolor: 'rgba(255,255,255,0.7)',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3
                                 }}>
                                     {project.image && (
@@ -1297,8 +1297,8 @@ export const Projects = () => {
                                     }}>
                                         <Button variant="contained" size="small" href={project.url} target="_blank" rel="noopener noreferrer"
                                             sx={{
-                                                background: 'linear-gradient(135deg, #818cf8, #f472b6)',
-                                                color: '#0f172a', fontWeight: 800, borderRadius: 3
+                                                background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                                                color: '#ffffff', fontWeight: 800, borderRadius: 3
                                             }}>
                                             Visit Website →
                                         </Button>
@@ -1312,14 +1312,14 @@ export const Projects = () => {
                                         {project.tags.map((tag, idx) => (
                                             <Chip key={idx} label={tag} size="small" sx={{
                                                 fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.08em',
-                                                bgcolor: 'rgba(255,255,255,0.06)', color: 'text.secondary',
-                                                '&:hover': { bgcolor: 'rgba(129,140,248,0.15)', color: 'primary.main' }
+                                                bgcolor: 'rgba(255,255,255,0.7)', color: 'text.secondary',
+                                                '&:hover': { bgcolor: 'rgba(79, 70, 229,0.15)', color: 'primary.main' }
                                             }} />
                                         ))}
                                     </Box>
-                                    <Box sx={{ mt: 'auto', pt: 2, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                                    <Box sx={{ mt: 'auto', pt: 2, borderTop: '1px solid rgba(15,23,42,0.08)' }}>
                                         <Typography sx={{ color: 'primary.main', fontWeight: 800, fontSize: '0.8rem', mb: 0.5, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1 }}>
-                                            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#818cf8', display: 'inline-block', animation: 'pulse 2s infinite' }} />
+                                            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#4f46e5', display: 'inline-block', animation: 'pulse 2s infinite' }} />
                                             {project.platform}
                                         </Typography>
                                         <Typography sx={{ color: 'text.secondary', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em' }}>
@@ -1372,15 +1372,15 @@ export const Contact = () => (
                     <form className="space-y-6">
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-dark-light">Name</label>
-                            <input type="text" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="Your Name" />
+                            <input type="text" className="w-full bg-white/70 border border-slate-200/80 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="Your Name" />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-dark-light">Email</label>
-                            <input type="email" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="your@email.com" />
+                            <input type="email" className="w-full bg-white/70 border border-slate-200/80 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="your@email.com" />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-dark-light">Message</label>
-                            <textarea rows={4} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="How can I help you?"></textarea>
+                            <textarea rows={4} className="w-full bg-white/70 border border-slate-200/80 rounded-xl px-4 py-3 focus:outline-none focus:border-primary transition-colors" placeholder="How can I help you?"></textarea>
                         </div>
                         <button type="submit" className="w-full btn-primary">Send Message</button>
                     </form>
@@ -1390,7 +1390,7 @@ export const Contact = () => (
     </div>
 );
 export const Certifications = () => (
-    <div className="min-h-screen bg-light">
+    <div className="min-h-screen bg-transparent">
         <PageHeader title="Certifications" subtitle="A testament to rigorous learning and specialized expertise in cloud architecture, AI, and enterprise engineering." />
         <section className="py-24 px-4 overflow-hidden">
             <div className="max-w-7xl mx-auto space-y-24">
@@ -1554,8 +1554,8 @@ export const Certifications = () => (
                                         className="group relative"
                                     >
                                         <a href={cert.link} target="_blank" rel="noopener noreferrer" className="block h-full">
-                                            <div className="glass-morphism p-8 rounded-[32px] h-full transition-all duration-500 hover:bg-white/5 flex flex-col items-center text-center shadow-sm border border-black/5">
-                                                <div className="relative w-32 h-32 md:w-40 md:h-40 mb-8 rounded-[32px] overflow-hidden bg-white/5 shadow-md flex items-center justify-center p-6 border border-black/5">
+                                            <div className="glass-morphism p-8 rounded-[32px] h-full transition-all duration-500 hover:bg-white/70 flex flex-col items-center text-center shadow-sm border border-black/5">
+                                                <div className="relative w-32 h-32 md:w-40 md:h-40 mb-8 rounded-[32px] overflow-hidden bg-white/70 shadow-md flex items-center justify-center p-6 border border-black/5">
                                                     {cert.image ? (
                                                         <img
                                                             src={cert.image}
@@ -1568,7 +1568,7 @@ export const Certifications = () => (
                                                         </div>
                                                     )}
                                                     <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                                        <span className="px-6 py-2 bg-white/5 text-primary font-black rounded-full text-xs shadow-xl uppercase tracking-widest">Verify Credential</span>
+                                                        <span className="px-6 py-2 bg-white/70 text-primary font-black rounded-full text-xs shadow-xl uppercase tracking-widest">Verify Credential</span>
                                                     </div>
                                                 </div>
                                                 <h3 className="text-xl md:text-2xl font-bold mb-4 group-hover:text-primary transition-colors line-clamp-2 leading-tight">{cert.title}</h3>

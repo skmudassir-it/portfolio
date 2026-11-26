@@ -48,7 +48,7 @@ const Resume = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-white/5 pt-32 pb-20 px-4 sm:px-6 lg:px-8 print:pt-0 print:pb-0">
+        <div className="min-h-screen bg-white/70 pt-32 pb-20 px-4 sm:px-6 lg:px-8 print:pt-0 print:pb-0">
             {/* Action Buttons - Hidden when printing */}
             <div className="max-w-5xl mx-auto mb-8 flex justify-end gap-4 print:hidden">
                 <button
@@ -69,15 +69,15 @@ const Resume = () => {
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="max-w-5xl mx-auto bg-white/5 shadow-2xl rounded-[32px] overflow-hidden border border-white/10 print:shadow-none print:rounded-none print:border-none"
+                className="max-w-5xl mx-auto bg-white/70 shadow-2xl rounded-[32px] overflow-hidden border border-slate-200/80 print:shadow-none print:rounded-none print:border-none"
             >
                 {/* Header Section */}
-                <div className="bg-dark text-white p-12 print:p-8">
+                <div className="bg-gradient-to-br from-indigo-50 via-white to-cyan-50 text-dark border-b border-slate-200/80 p-12 print:p-8">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-8">
                         <div className="text-center md:text-left">
                             <h1 className="text-5xl font-black mb-2 tracking-tight">MUDASSIR <span className="text-primary italic">SHAIK</span></h1>
                             <h2 className="text-2xl font-bold text-primary/80 mb-6">Software Engineer · Machine Learning Engineer</h2>
-                            <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm opacity-80">
+                            <div className="flex flex-wrap justify-center md:justify-start gap-6 text-sm text-dark-light">
                                 <span className="flex items-center gap-2"><Mail size={16} className="text-primary" /> skmudassir.it@gmail.com</span>
                                 <span className="flex items-center gap-2"><Phone size={16} className="text-primary" /> +1-(901)-415-0779</span>
                                 <span className="flex items-center gap-2"><MapPin size={16} className="text-primary" /> Memphis, TN</span>
@@ -110,7 +110,7 @@ const Resume = () => {
                             <div className="space-y-10">
                                 {experienceData.map((exp, idx) => (
                                     <div key={idx} className="relative pl-8 border-l-2 border-primary/20">
-                                        <div className="absolute -left-[11px] top-0 w-5 h-5 bg-white/5 border-4 border-primary rounded-full" />
+                                        <div className="absolute -left-[11px] top-0 w-5 h-5 bg-white/70 border-4 border-primary rounded-full" />
                                         <div className="flex justify-between items-start mb-2">
                                             <h4 className="text-xl font-bold text-dark">{exp.role}</h4>
                                             <span className="text-xs font-black bg-primary/10 text-primary px-3 py-1 rounded-full">{exp.period}</span>
@@ -143,7 +143,7 @@ const Resume = () => {
                                         </div>
                                         <div className="text-right">
                                             <span className="text-xs font-bold text-dark-light/70">{edu.period}</span>
-                                            <p className="text-xs text-dark-light/50">{edu.location}</p>
+                                            <p className="text-xs text-dark-light/80">{edu.location}</p>
                                         </div>
                                     </div>
                                 ))}
@@ -161,7 +161,7 @@ const Resume = () => {
                             </h3>
                             <div className="flex flex-wrap gap-2">
                                 {skills.map((skill, idx) => (
-                                    <span key={idx} className="px-3 py-1 bg-white/5 text-dark text-xs font-bold rounded-lg border border-white/10">
+                                    <span key={idx} className="px-3 py-1 bg-white/70 text-dark text-xs font-bold rounded-lg border border-slate-200/80">
                                         {skill}
                                     </span>
                                 ))}
@@ -181,14 +181,14 @@ const Resume = () => {
                                             <span className="text-dark">{c.title}</span>
                                             <span className="text-primary">{c.value}%</span>
                                         </div>
-                                        <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                        <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                                             <div
                                                 className="h-full rounded-full"
                                                 style={{
                                                     width: `${c.value}%`,
                                                     background: idx % 2 === 0
-                                                        ? 'linear-gradient(90deg, #818cf8, #22d3ee)'
-                                                        : 'linear-gradient(90deg, #f472b6, #818cf8)'
+                                                        ? 'linear-gradient(90deg, #4f46e5, #0891b2)'
+                                                        : 'linear-gradient(90deg, #7c3aed, #4f46e5)'
                                                 }}
                                             />
                                         </div>
@@ -230,14 +230,14 @@ const Resume = () => {
                                     <span>English</span>
                                     <span className="text-primary">Professional</span>
                                 </div>
-                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                                     <div className="h-full bg-primary" style={{ width: '95%' }} />
                                 </div>
                                 <div className="flex justify-between text-sm font-bold mt-4">
                                     <span>Hindi / Urdu</span>
                                     <span className="text-primary">Native</span>
                                 </div>
-                                <div className="w-full h-2 bg-white/5 rounded-full overflow-hidden">
+                                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
                                     <div className="h-full bg-primary" style={{ width: '100%' }} />
                                 </div>
                             </div>
@@ -254,7 +254,7 @@ const Resume = () => {
                 </div>
 
                 {/* Footer */}
-                <div className="p-8 text-center text-dark-light/50 text-[10px] border-t border-gray-50 uppercase tracking-[0.2em] print:block">
+                <div className="p-8 text-center text-dark-light/80 text-[10px] border-t border-gray-50 uppercase tracking-[0.2em] print:block">
                     Generated by Mudassir's Personal Portfolio • {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </div>
             </motion.div>

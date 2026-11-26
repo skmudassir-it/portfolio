@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun, Monitor, Home, GraduationCap, Briefcase, FolderGit2, FileText, Award, Mail, FileDown, ArrowRight, Network } from 'lucide-react';
-import { useThemeMode } from '../../theme/ThemeContext';
+import { Menu, X, Home, GraduationCap, Briefcase, FolderGit2, FileText, Award, Mail, FileDown, ArrowRight, Network } from 'lucide-react';
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
-    const { mode, cycleMode } = useThemeMode();
 
     const navLinks = [
         { name: 'Home', path: '/', icon: <Home size={18} /> },
@@ -42,9 +40,6 @@ const Navbar = () => {
     useEffect(() => {
         setIsOpen(false);
     }, [location.pathname]);
-
-    const ThemeIcon = mode === 'dark' ? Moon : mode === 'light' ? Sun : Monitor;
-
     return (
         <>
             <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'glass-morphism py-3' : 'bg-transparent py-6'}`}>
@@ -68,32 +63,14 @@ const Navbar = () => {
                             ))}
                             <Link
                                 to="/resume"
-                                className="bg-gradient-to-r from-primary via-secondary to-accent text-slate-950 px-5 py-2 rounded-full font-bold hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-glow"
+                                className="bg-gradient-to-r from-primary via-secondary to-accent text-white px-5 py-2 rounded-full font-bold hover:brightness-110 hover:-translate-y-0.5 transition-all shadow-glow"
                             >
                                 E-Resume
                             </Link>
-
-                            {/* Theme Toggle */}
-                            <button
-                                onClick={cycleMode}
-                                aria-label={`Theme: ${mode} — click to change`}
-                                title={`Theme: ${mode} — click to switch`}
-                                className="p-2 rounded-full glass-morphism hover:scale-110 transition-all duration-300"
-                            >
-                                <ThemeIcon size={18} className="text-dark-light" />
-                            </button>
                         </div>
 
                         {/* Mobile: hamburger */}
                         <div className="lg:hidden flex items-center gap-3">
-                            <button
-                                onClick={cycleMode}
-                                aria-label={`Theme: ${mode}`}
-                                title={`Theme: ${mode} — click to switch`}
-                                className="p-2 rounded-full glass-morphism hover:scale-110 transition-all duration-300"
-                            >
-                                <ThemeIcon size={18} className="text-dark-light" />
-                            </button>
                             <button
                                 onClick={() => setIsOpen(true)}
                                 aria-label="Open menu"
@@ -117,11 +94,11 @@ const Navbar = () => {
             {/* Drawer */}
             <aside
                 className={`fixed top-0 left-0 h-full w-[300px] max-w-[85vw] z-[70] lg:hidden glass-morphism flex flex-col transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
-                style={{ borderRight: '1px solid rgba(255,255,255,0.1)', borderRadius: 0 }}
+                style={{ borderRight: "1px solid rgba(15,23,42,0.08)", borderRadius: 0 }}
                 aria-label="Mobile navigation"
             >
                 {/* Drawer header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200/80">
                     <div className="flex items-center gap-2">
                         <img src="/logo.png" alt="Mudassir Shaik logo" className="w-9 h-9 object-contain rounded-lg" />
                         <span className="text-lg font-bold text-gradient">MUDASSIR</span>
@@ -129,7 +106,7 @@ const Navbar = () => {
                     <button
                         onClick={() => setIsOpen(false)}
                         aria-label="Close menu"
-                        className="p-2 rounded-full hover:bg-white/10 transition-all"
+                        className="p-2 rounded-full hover:bg-primary/5 transition-all"
                     >
                         <X size={22} className="text-dark-light" />
                     </button>
@@ -147,7 +124,7 @@ const Navbar = () => {
                                         onClick={() => setIsOpen(false)}
                                         className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${active
                                             ? 'bg-primary/15 text-primary font-bold'
-                                            : 'text-dark-light hover:bg-white/10 hover:text-primary'
+                                            : 'text-dark-light hover:bg-primary/5 hover:text-primary'
                                             }`}
                                     >
                                         <span className={active ? 'text-primary' : 'text-dark-light/70'}>{link.icon}</span>
@@ -161,15 +138,15 @@ const Navbar = () => {
                 </nav>
 
                 {/* Drawer footer — E-Resume */}
-                <div className="px-5 py-5 border-t border-white/10">
+                <div className="px-5 py-5 border-t border-slate-200/80">
                     <Link
                         to="/resume"
                         onClick={() => setIsOpen(false)}
-                        className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary via-secondary to-accent text-slate-950 px-5 py-3 rounded-xl font-bold hover:brightness-110 transition-all"
+                        className="flex items-center justify-center gap-2 bg-gradient-to-r from-primary via-secondary to-accent text-white px-5 py-3 rounded-xl font-bold hover:brightness-110 transition-all"
                     >
                         <FileDown size={18} /> E-Resume
                     </Link>
-                    <p className="text-center text-xs text-dark-light/60 mt-3 font-medium">
+                    <p className="text-center text-xs text-dark-light/80 mt-3 font-medium">
                         Software Engineer · Machine Learning Engineer
                     </p>
                 </div>

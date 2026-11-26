@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
     return (
-        <footer className="bg-light-dark/50 py-12 border-t border-white/10">
+        <footer className="bg-light-dark/50 py-12 border-t border-slate-200/80">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <div>
@@ -39,13 +39,13 @@ const Footer = () => {
                                     <Twitter size={18} />
                                 </a>
                             </div>
-                            <Link to="/resume" className="inline-block bg-gradient-to-r from-primary via-secondary to-accent text-slate-950 px-6 py-2 rounded-full font-bold hover:brightness-110 transition-all shadow-glow text-center max-w-[150px]">
+                            <Link to="/resume" className="inline-block bg-gradient-to-r from-primary via-secondary to-accent text-white px-6 py-2 rounded-full font-bold hover:brightness-110 transition-all shadow-glow text-center max-w-[150px]">
                                 E-Resume
                             </Link>
                         </div>
                     </div>
                 </div>
-                <div className="mt-12 pt-8 border-t border-white/10 text-center text-dark-light text-sm">
+                <div className="mt-12 pt-8 border-t border-slate-200/80 text-center text-dark-light text-sm">
                     &copy; {new Date().getFullYear()} Mudassir Shaik. All rights reserved.
                 </div>
             </div>

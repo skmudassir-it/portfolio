@@ -3,7 +3,6 @@ import {
     Inbox, Search, MessagesSquare, Wrench, Camera, Compass, Code2,
     FlaskConical, GitBranch, Rocket, LineChart, Trophy
 } from 'lucide-react';
-import { useThemeMode } from '../theme/ThemeContext';
 
 /**
  * n8n-style workflow infographic — 12-node approach.
@@ -19,18 +18,18 @@ interface WorkflowNode {
 }
 
 const NODES: WorkflowNode[] = [
-    { id: 'receive', title: 'Receive Document', subtitle: 'Project Intake', icon: <Inbox size={20} />, color: '#818cf8' },
-    { id: 'analyze', title: 'Analyze Problem', subtitle: 'Requirements Deep-Dive', icon: <Search size={20} />, color: '#22d3ee' },
-    { id: 'consult', title: 'Client Consultation', subtitle: 'Clarify & Align', icon: <MessagesSquare size={20} />, color: '#34d399' },
-    { id: 'upgrade', title: 'Address Upgrade', subtitle: 'Scope & Solutions', icon: <Wrench size={20} />, color: '#f59e0b' },
-    { id: 'document', title: 'Document Process', subtitle: 'Screenshots & Specs', icon: <Camera size={20} />, color: '#f472b6' },
-    { id: 'design', title: 'System Design', subtitle: 'Architecture & Plan', icon: <Compass size={20} />, color: '#a78bfa' },
-    { id: 'develop', title: 'Develop System', subtitle: 'Build & Engineer', icon: <Code2 size={20} />, color: '#818cf8' },
-    { id: 'test', title: 'Test & Validate', subtitle: 'QA & Review', icon: <FlaskConical size={20} />, color: '#22d3ee' },
-    { id: 'repo', title: 'Update Repo', subtitle: 'Commit & Push', icon: <GitBranch size={20} />, color: '#34d399' },
-    { id: 'deploy', title: 'Deploy & Verify', subtitle: 'Ship to Production', icon: <Rocket size={20} />, color: '#f59e0b' },
-    { id: 'monitor', title: 'Monitor & Optimize', subtitle: 'Performance & Scale', icon: <LineChart size={20} />, color: '#f472b6' },
-    { id: 'deliver', title: 'Deliver Value', subtitle: 'Handoff & Growth', icon: <Trophy size={20} />, color: '#a78bfa' },
+    { id: 'receive', title: 'Receive Document', subtitle: 'Project Intake', icon: <Inbox size={20} />, color: '#4f46e5' },
+    { id: 'analyze', title: 'Analyze Problem', subtitle: 'Requirements Deep-Dive', icon: <Search size={20} />, color: '#0891b2' },
+    { id: 'consult', title: 'Client Consultation', subtitle: 'Clarify & Align', icon: <MessagesSquare size={20} />, color: '#059669' },
+    { id: 'upgrade', title: 'Address Upgrade', subtitle: 'Scope & Solutions', icon: <Wrench size={20} />, color: '#d97706' },
+    { id: 'document', title: 'Document Process', subtitle: 'Screenshots & Specs', icon: <Camera size={20} />, color: '#7c3aed' },
+    { id: 'design', title: 'System Design', subtitle: 'Architecture & Plan', icon: <Compass size={20} />, color: '#6d28d9' },
+    { id: 'develop', title: 'Develop System', subtitle: 'Build & Engineer', icon: <Code2 size={20} />, color: '#4f46e5' },
+    { id: 'test', title: 'Test & Validate', subtitle: 'QA & Review', icon: <FlaskConical size={20} />, color: '#0891b2' },
+    { id: 'repo', title: 'Update Repo', subtitle: 'Commit & Push', icon: <GitBranch size={20} />, color: '#059669' },
+    { id: 'deploy', title: 'Deploy & Verify', subtitle: 'Ship to Production', icon: <Rocket size={20} />, color: '#d97706' },
+    { id: 'monitor', title: 'Monitor & Optimize', subtitle: 'Performance & Scale', icon: <LineChart size={20} />, color: '#7c3aed' },
+    { id: 'deliver', title: 'Deliver Value', subtitle: 'Handoff & Growth', icon: <Trophy size={20} />, color: '#6d28d9' },
 ];
 
 // Serpentine rows (display order left→right):
@@ -86,18 +85,16 @@ const ArrowUp = ({ color }: { color: string }) => (
 );
 
 const NodeCard = ({ node }: { node: WorkflowNode }) => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
     return (
         <Box sx={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             gap: 0.5, textAlign: 'center',
             height: '100%', minHeight: 88, py: 1.2, px: 1,
-            background: isLight ? 'rgba(255,255,255,0.95)' : 'rgba(17,25,40,0.95)',
+            background: 'rgba(255,255,255,0.95)',
             border: `1.5px solid ${node.color}`,
             borderTop: `4px solid ${node.color}`,
             borderRadius: 3,
-            boxShadow: isLight ? '0 6px 20px -4px rgba(15,23,42,0.25)' : '0 6px 20px -4px rgba(0,0,0,0.6)',
+            boxShadow: '0 6px 20px -4px rgba(15,23,42,0.25)',
             transition: 'transform 0.25s, box-shadow 0.25s',
             '&:hover': {
                 transform: 'translateY(-3px) scale(1.04)',
@@ -107,13 +104,13 @@ const NodeCard = ({ node }: { node: WorkflowNode }) => {
             <Box sx={{ color: node.color, display: 'flex' }}>{node.icon}</Box>
             <Typography sx={{
                 fontSize: { xs: '0.56rem', sm: '0.64rem' }, fontWeight: 800,
-                color: isLight ? '#1e293b' : '#f1f5f9', lineHeight: 1.15,
+                color: '#1e293b', lineHeight: 1.15,
             }}>
                 {node.title}
             </Typography>
             <Typography sx={{
                 fontSize: { xs: '0.4rem', sm: '0.48rem' }, fontWeight: 600,
-                color: isLight ? '#64748b' : '#94a3b8', lineHeight: 1.1,
+                color: '#64748b', lineHeight: 1.1,
             }}>
                 {node.subtitle}
             </Typography>
@@ -122,12 +119,10 @@ const NodeCard = ({ node }: { node: WorkflowNode }) => {
 };
 
 const WorkflowInfographic = () => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
 
-    const dotColor = isLight ? 'rgba(100,116,139,0.18)' : 'rgba(148,163,184,0.12)';
-    const gridBg = isLight ? '#ffffff' : '#0b1220';
-    const nodeBorder = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.2)';
+    const dotColor = 'rgba(100,116,139,0.18)';
+    const gridBg = '#ffffff';
+    const nodeBorder = 'rgba(15,23,42,0.12)';
 
     return (
         <Box sx={{
@@ -144,7 +139,7 @@ const WorkflowInfographic = () => {
             <Box sx={{
                 position: 'absolute', top: 12, left: '50%', transform: 'translateX(-50%)',
                 zIndex: 5, px: 2.5, py: 0.75, borderRadius: 2,
-                background: isLight ? 'rgba(255,255,255,0.95)' : 'rgba(17,25,40,0.95)',
+                background: 'rgba(255,255,255,0.95)',
                 border: `1px solid ${nodeBorder}`, whiteSpace: 'nowrap',
                 boxShadow: '0 4px 16px rgba(0,0,0,0.15)',
             }}>
@@ -201,15 +196,15 @@ const WorkflowInfographic = () => {
             <Box sx={{
                 mt: 2, px: 1.5, py: 0.75, borderRadius: 1.5,
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1,
-                background: isLight ? 'rgba(255,255,255,0.9)' : 'rgba(17,25,40,0.9)',
+                background: 'rgba(255,255,255,0.9)',
                 border: `1px solid ${nodeBorder}`,
             }}>
-                <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: isLight ? '#64748b' : '#94a3b8', fontFamily: 'monospace' }}>
+                <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: '#64748b', fontFamily: 'monospace' }}>
                     workflow: eng-delivery-v12
                 </Typography>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: '#34d399' }} />
-                    <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: '#34d399', fontFamily: 'monospace' }}>
+                    <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: '#059669' }} />
+                    <Typography sx={{ fontSize: '0.6rem', fontWeight: 700, color: '#059669', fontFamily: 'monospace' }}>
                         ● Success — 12/12 nodes executed
                     </Typography>
                 </Box>

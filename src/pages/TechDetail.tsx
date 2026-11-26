@@ -166,7 +166,7 @@ const TechDetail = () => {
     }
 
     return (
-        <div className="pt-32 pb-24 px-4 bg-light min-h-screen">
+        <div className="pt-32 pb-24 px-4 bg-transparent min-h-screen">
             <div className="max-w-5xl mx-auto">
                 <Link to="/" className="inline-flex items-center gap-2 text-dark/60 hover:text-primary font-bold mb-12 transition-colors group">
                     <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" /> Back to Dashboard
@@ -180,7 +180,7 @@ const TechDetail = () => {
                             animate={{ opacity: 1, scale: 1 }}
                             className="glass-morphism p-8 rounded-[32px] text-center mb-8"
                         >
-                            <div className="w-24 h-24 bg-white/5 rounded-3xl p-4 flex items-center justify-center shadow-sm mx-auto mb-6">
+                            <div className="w-24 h-24 bg-white/70 rounded-3xl p-4 flex items-center justify-center shadow-sm mx-auto mb-6">
                                 {tech.logo ? (
                                     <img src={tech.logo} alt={tech.name} className="max-w-full max-h-full object-contain" />
                                 ) : (

@@ -1,4 +1,6 @@
 /** @type {import('tailwindcss').Config} */
+// Light glass palette. Legacy token names are kept so existing classes keep working:
+//   light = page/card surfaces, dark = text colours.
 export default {
     content: [
         "./index.html",
@@ -8,45 +10,45 @@ export default {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: '#818cf8', // Indigo-400 (softer on dark)
-                    dark: '#6366f1',
+                    DEFAULT: '#4f46e5', // Indigo-600
+                    dark: '#4338ca',
                 },
                 secondary: {
-                    DEFAULT: '#f472b6', // Pink-400
-                    dark: '#ec4899',
+                    DEFAULT: '#7c3aed', // Violet-600
+                    dark: '#6d28d9',
                 },
                 accent: {
-                    DEFAULT: '#22d3ee', // Cyan-400 (fresh accent)
-                    light: '#67e8f9',
+                    DEFAULT: '#0891b2', // Cyan-600
+                    light: '#06b6d4',
                 },
                 surface: {
                     DEFAULT: '#ffffff',
-                    dark: '#020617', // Slate 950 (deep bg)
+                    dark: '#f1f5f9',
                 },
                 light: {
-                    DEFAULT: '#0f172a', // Slate 900 (page bg)
-                    dark: '#1e293b', // Slate 800 (cards)
+                    DEFAULT: '#f6f7fb', // page background
+                    dark: '#ffffff', // card surface
                 },
                 dark: {
-                    DEFAULT: '#f1f5f9', // Slate 100 (text on dark)
-                    light: '#cbd5e1', // Slate 300 (muted text)
+                    DEFAULT: '#0f172a', // primary text (slate-900)
+                    light: '#475569', // muted text (slate-600, AA on white)
                 }
             },
             fontFamily: {
                 outfit: ['Outfit', 'sans-serif'],
             },
             backgroundImage: {
-                'premium-gradient': 'linear-gradient(135deg, #818cf8 0%, #f472b6 50%, #22d3ee 100%)',
-                'soft-gradient': 'linear-gradient(135deg, rgba(129, 140, 248, 0.08) 0%, rgba(244, 114, 182, 0.08) 50%, rgba(34, 211, 238, 0.08) 100%)',
-                'dark-grid': 'linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px)',
+                'premium-gradient': 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0891b2 100%)',
+                'soft-gradient': 'linear-gradient(135deg, rgba(79, 70, 229, 0.08) 0%, rgba(124, 58, 237, 0.08) 50%, rgba(8, 145, 178, 0.08) 100%)',
+                'dark-grid': 'linear-gradient(rgba(79, 70, 229, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(79, 70, 229, 0.05) 1px, transparent 1px)',
             },
             backgroundSize: {
                 'grid': '48px 48px',
             },
             boxShadow: {
-                'glow': '0 0 40px -8px rgba(129, 140, 248, 0.4)',
-                'glow-pink': '0 0 40px -8px rgba(244, 114, 182, 0.4)',
-                'card': '0 8px 32px -6px rgba(2, 6, 23, 0.6)',
+                'glow': '0 10px 30px -10px rgba(79, 70, 229, 0.45)',
+                'glow-pink': '0 14px 36px -10px rgba(124, 58, 237, 0.45)',
+                'card': '0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.18)',
             },
         },
     },

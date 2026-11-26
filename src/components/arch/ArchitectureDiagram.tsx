@@ -1,31 +1,30 @@
 import { Box, Typography } from '@mui/material';
-import { useThemeMode } from '../../theme/ThemeContext';
 import type { ArchTier, NodeKind } from '../../data/flagship';
 import { ArchIcon } from './icons';
 
 const KIND: Record<NodeKind, { color: string; label: string; dashed?: boolean }> = {
-    client: { color: '#818cf8', label: 'Client' },
-    service: { color: '#22d3ee', label: 'Service' },
-    external: { color: '#f59e0b', label: 'External', dashed: true },
-    data: { color: '#34d399', label: 'Data store' },
+    client: { color: '#4f46e5', label: 'Client' },
+    service: { color: '#0891b2', label: 'Service' },
+    external: { color: '#d97706', label: 'External', dashed: true },
+    data: { color: '#059669', label: 'Data store' },
     infra: { color: '#94a3b8', label: 'Infrastructure' },
 };
 
 /** Vertical connector between tiers, with a travelling "packet" and a protocol label. */
-const Connector = ({ label, isLight }: { label?: string; isLight: boolean }) => (
+const Connector = ({ label }: { label?: string }) => (
     <Box sx={{ position: 'relative', height: 56, display: 'flex', justifyContent: 'center' }} aria-hidden>
         <Box sx={{
             width: 2, height: '100%',
-            background: `repeating-linear-gradient(to bottom, ${isLight ? 'rgba(79,70,229,0.45)' : 'rgba(129,140,248,0.55)'} 0 6px, transparent 6px 11px)`,
+            background: `repeating-linear-gradient(to bottom, ${'rgba(79,70,229,0.45)'} 0 6px, transparent 6px 11px)`,
         }} />
         <Box sx={{
             position: 'absolute', left: '50%', top: 0, width: 8, height: 8, ml: '-4px', borderRadius: '50%',
-            bgcolor: '#22d3ee', boxShadow: '0 0 10px #22d3ee',
+            bgcolor: '#0891b2', boxShadow: '0 0 10px #0891b2',
             animation: 'archPacket 2.2s ease-in-out infinite',
             '@keyframes archPacket': { '0%': { top: 0, opacity: 0 }, '15%': { opacity: 1 }, '85%': { opacity: 1 }, '100%': { top: 48, opacity: 0 } },
             '@media (prefers-reduced-motion: reduce)': { animation: 'none', display: 'none' },
         }} />
-        <Box sx={{ position: 'absolute', bottom: -2, left: '50%', transform: 'translateX(-50%)', color: isLight ? '#4f46e5' : '#818cf8', lineHeight: 0 }}>
+        <Box sx={{ position: 'absolute', bottom: -2, left: '50%', transform: 'translateX(-50%)', color: '#4f46e5', lineHeight: 0 }}>
             <svg width="14" height="9" viewBox="0 0 14 9"><path d="M1 1 L7 8 L13 1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </Box>
         {label && (
@@ -33,8 +32,8 @@ const Connector = ({ label, isLight }: { label?: string; isLight: boolean }) => 
                 position: 'absolute', top: '50%', left: 'calc(50% + 14px)', transform: 'translateY(-50%)',
                 fontFamily: 'monospace', fontSize: '0.68rem', fontWeight: 700, whiteSpace: 'nowrap',
                 color: 'text.secondary', px: 1, py: 0.25, borderRadius: 1,
-                bgcolor: isLight ? 'rgba(241,245,249,0.95)' : 'rgba(15,23,42,0.9)',
-                border: `1px solid ${isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.08)'}`,
+                bgcolor: 'rgba(241,245,249,0.95)',
+                border: `1px solid ${'rgba(15,23,42,0.08)'}`,
             }}>
                 {label}
             </Typography>
@@ -43,10 +42,8 @@ const Connector = ({ label, isLight }: { label?: string; isLight: boolean }) => 
 );
 
 const ArchitectureDiagram = ({ tiers }: { tiers: ArchTier[] }) => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
-    const tierBorder = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.12)';
-    const nodeBg = isLight ? '#ffffff' : 'rgba(15,23,42,0.75)';
+    const tierBorder = 'rgba(15,23,42,0.12)';
+    const nodeBg = '#ffffff';
 
     return (
         <Box>
@@ -57,14 +54,14 @@ const ArchitectureDiagram = ({ tiers }: { tiers: ArchTier[] }) => {
                         <Box sx={{
                             position: 'relative', borderRadius: 3, p: { xs: 1.5, md: 2.5 }, pt: { xs: 3.5, md: 4 },
                             border: `1px dashed ${tierBorder}`,
-                            bgcolor: isLight ? 'rgba(248,250,252,0.7)' : 'rgba(255,255,255,0.02)',
+                            bgcolor: 'rgba(248,250,252,0.7)',
                         }}>
                             <Typography sx={{
                                 position: 'absolute', top: -11, left: 16, px: 1.25, py: 0.25, borderRadius: 1,
                                 fontSize: '0.65rem', fontWeight: 900, letterSpacing: '0.16em', textTransform: 'uppercase',
-                                color: isLight ? '#4f46e5' : '#a5b4fc',
-                                bgcolor: isLight ? '#eef2ff' : '#1e1b4b',
-                                border: `1px solid ${isLight ? 'rgba(79,70,229,0.25)' : 'rgba(129,140,248,0.35)'}`,
+                                color: '#4f46e5',
+                                bgcolor: '#eef2ff',
+                                border: `1px solid ${'rgba(79,70,229,0.25)'}`,
                             }}>
                                 {String(ti + 1).padStart(2, '0')} · {tier.label}
                             </Typography>
@@ -101,7 +98,7 @@ const ArchitectureDiagram = ({ tiers }: { tiers: ArchTier[] }) => {
                                 })}
                             </Box>
                         </Box>
-                        {ti < tiers.length - 1 && <Connector label={tier.link} isLight={isLight} />}
+                        {ti < tiers.length - 1 && <Connector label={tier.link} />}
                     </Box>
                 );
             })}

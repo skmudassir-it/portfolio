@@ -100,8 +100,8 @@ const dockpass: FlagshipSystem = {
     summary:
         'DockPass stops fraudulent cargo pickups. Every driver is checked live against a government ID with a face match, receives a single-use QR pass, and security, loading and final approval must all agree before a truck leaves the dock.',
     role: 'Founder & developer',
-    accent: '#22d3ee',
-    gradient: 'linear-gradient(135deg, #22d3ee, #818cf8)',
+    accent: '#0891b2',
+    gradient: 'linear-gradient(135deg, #0891b2, #4f46e5)',
     stack: ['Next.js', 'React', 'TypeScript', 'Server API routes', 'ID verification API', 'RBAC', 'QR credentials', 'Audit logging'],
     stats: [
         { value: '3', label: 'Checkpoints must agree' },
@@ -167,12 +167,12 @@ const dockpass: FlagshipSystem = {
         caption: 'Simplified relational model. Shipments sit at the centre; every pass, scan and checkpoint decision traces back to a shipment, a warehouse and a staff member.',
         engine: 'Transactional database',
         tables: [
-            { id: 'carriers', name: 'carriers', col: 0, row: 0, color: '#f59e0b', columns: [
+            { id: 'carriers', name: 'carriers', col: 0, row: 0, color: '#d97706', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'company_id', type: 'uuid' },
                 { name: 'name', type: 'text' },
             ] },
-            { id: 'warehouses', name: 'warehouses', col: 0, row: 1, color: '#f59e0b', columns: [
+            { id: 'warehouses', name: 'warehouses', col: 0, row: 1, color: '#d97706', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'company_id', type: 'uuid' },
                 { name: 'name', type: 'text' },
@@ -185,7 +185,7 @@ const dockpass: FlagshipSystem = {
                 { name: 'entity', type: 'text' },
                 { name: 'at', type: 'timestamptz' },
             ] },
-            { id: 'shipments', name: 'shipments', col: 1, row: 0, color: '#22d3ee', columns: [
+            { id: 'shipments', name: 'shipments', col: 1, row: 0, color: '#0891b2', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'warehouse_id', type: 'uuid', key: 'FK' },
                 { name: 'carrier_id', type: 'uuid', key: 'FK' },
@@ -194,7 +194,7 @@ const dockpass: FlagshipSystem = {
                 { name: 'handling_id', type: 'text' },
                 { name: 'status', type: 'enum' },
             ] },
-            { id: 'checkpoints', name: 'checkpoints', col: 1, row: 1, color: '#34d399', columns: [
+            { id: 'checkpoints', name: 'checkpoints', col: 1, row: 1, color: '#059669', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'shipment_id', type: 'uuid', key: 'FK' },
                 { name: 'staff_id', type: 'uuid', key: 'FK' },
@@ -203,13 +203,13 @@ const dockpass: FlagshipSystem = {
                 { name: 'outcome', type: 'enum' },
                 { name: 'reason', type: 'text' },
             ] },
-            { id: 'staff', name: 'staff', col: 1, row: 2, color: '#a78bfa', columns: [
+            { id: 'staff', name: 'staff', col: 1, row: 2, color: '#6d28d9', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'warehouse_id', type: 'uuid', key: 'FK' },
                 { name: 'role', type: 'enum' },
                 { name: 'active', type: 'bool' },
             ] },
-            { id: 'verifications', name: 'verifications', col: 2, row: 0, color: '#818cf8', columns: [
+            { id: 'verifications', name: 'verifications', col: 2, row: 0, color: '#4f46e5', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'shipment_id', type: 'uuid', key: 'FK' },
                 { name: 'id_check', type: 'enum' },
@@ -217,7 +217,7 @@ const dockpass: FlagshipSystem = {
                 { name: 'attempts', type: 'int' },
                 { name: 'decision', type: 'enum' },
             ] },
-            { id: 'passes', name: 'passes', col: 2, row: 1, color: '#f472b6', columns: [
+            { id: 'passes', name: 'passes', col: 2, row: 1, color: '#7c3aed', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'shipment_id', type: 'uuid', key: 'FK' },
                 { name: 'token_hash', type: 'text' },
@@ -225,7 +225,7 @@ const dockpass: FlagshipSystem = {
                 { name: 'expires_at', type: 'timestamptz' },
                 { name: 'used_at', type: 'timestamptz' },
             ] },
-            { id: 'scans', name: 'scans', col: 2, row: 2, color: '#f472b6', columns: [
+            { id: 'scans', name: 'scans', col: 2, row: 2, color: '#7c3aed', columns: [
                 { name: 'id', type: 'bigint', key: 'PK' },
                 { name: 'pass_id', type: 'uuid', key: 'FK' },
                 { name: 'staff_id', type: 'uuid', key: 'FK' },
@@ -272,8 +272,8 @@ const amserp: FlagshipSystem = {
     summary:
         'AMS ERP brings purchasing, sales, CRM, production, quality, maintenance, warehouse, shipping, finance, controlling and HR into a single web application. A single posting engine turns every operational document into a balanced journal entry in real time.',
     role: 'Architect & developer',
-    accent: '#818cf8',
-    gradient: 'linear-gradient(135deg, #818cf8, #14b8a6)',
+    accent: '#4f46e5',
+    gradient: 'linear-gradient(135deg, #4f46e5, #0d9488)',
     stack: ['Node.js', 'PostgreSQL', 'Docker', 'OpenID Connect SSO', 'TOTP 2FA', 'RBAC', 'CSV import', 'Dashboard builder'],
     stats: [
         { value: '12', label: 'Integrated modules' },
@@ -348,28 +348,28 @@ const amserp: FlagshipSystem = {
         caption: 'Simplified view of the core schema. Operational documents link to each other through document flow, and every posting lands in double-entry journal lines inside a controlled fiscal period.',
         engine: 'PostgreSQL',
         tables: [
-            { id: 'partners', name: 'business_partners', col: 0, row: 0, color: '#f59e0b', columns: [
+            { id: 'partners', name: 'business_partners', col: 0, row: 0, color: '#d97706', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'kind', type: 'customer|vendor' },
                 { name: 'name', type: 'text' },
                 { name: 'currency', type: 'char(3)' },
                 { name: 'credit_limit', type: 'numeric' },
             ] },
-            { id: 'pos', name: 'purchase_orders', col: 0, row: 1, color: '#22d3ee', columns: [
+            { id: 'pos', name: 'purchase_orders', col: 0, row: 1, color: '#0891b2', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'partner_id', type: 'uuid', key: 'FK' },
                 { name: 'status', type: 'enum' },
                 { name: 'release_state', type: 'enum' },
                 { name: 'total', type: 'numeric' },
             ] },
-            { id: 'grs', name: 'goods_receipts', col: 0, row: 2, color: '#22d3ee', columns: [
+            { id: 'grs', name: 'goods_receipts', col: 0, row: 2, color: '#0891b2', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'po_id', type: 'uuid', key: 'FK' },
                 { name: 'batch', type: 'text' },
                 { name: 'qty', type: 'numeric' },
                 { name: 'quality_status', type: 'enum' },
             ] },
-            { id: 'invoices', name: 'supplier_invoices', col: 1, row: 0, color: '#22d3ee', columns: [
+            { id: 'invoices', name: 'supplier_invoices', col: 1, row: 0, color: '#0891b2', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'partner_id', type: 'uuid', key: 'FK' },
                 { name: 'po_id', type: 'uuid', key: 'FK' },
@@ -384,7 +384,7 @@ const amserp: FlagshipSystem = {
                 { name: 'target_type', type: 'text' },
                 { name: 'target_id', type: 'uuid' },
             ] },
-            { id: 'entries', name: 'journal_entries', col: 1, row: 2, color: '#818cf8', columns: [
+            { id: 'entries', name: 'journal_entries', col: 1, row: 2, color: '#4f46e5', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'period_id', type: 'uuid', key: 'FK' },
                 { name: 'source_type', type: 'text' },
@@ -392,13 +392,13 @@ const amserp: FlagshipSystem = {
                 { name: 'posted_at', type: 'timestamptz' },
                 { name: 'reversed_by', type: 'uuid' },
             ] },
-            { id: 'accounts', name: 'gl_accounts', col: 2, row: 0, color: '#34d399', columns: [
+            { id: 'accounts', name: 'gl_accounts', col: 2, row: 0, color: '#059669', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'number', type: 'text' },
                 { name: 'name', type: 'text' },
                 { name: 'type', type: 'enum' },
             ] },
-            { id: 'lines', name: 'journal_lines', col: 2, row: 1, color: '#818cf8', columns: [
+            { id: 'lines', name: 'journal_lines', col: 2, row: 1, color: '#4f46e5', columns: [
                 { name: 'id', type: 'bigint', key: 'PK' },
                 { name: 'entry_id', type: 'uuid', key: 'FK' },
                 { name: 'account_id', type: 'uuid', key: 'FK' },
@@ -406,7 +406,7 @@ const amserp: FlagshipSystem = {
                 { name: 'credit', type: 'numeric' },
                 { name: 'cost_center', type: 'text' },
             ] },
-            { id: 'periods', name: 'fiscal_periods', col: 2, row: 2, color: '#34d399', columns: [
+            { id: 'periods', name: 'fiscal_periods', col: 2, row: 2, color: '#059669', columns: [
                 { name: 'id', type: 'uuid', key: 'PK' },
                 { name: 'year', type: 'int' },
                 { name: 'period', type: 'int' },

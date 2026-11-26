@@ -1,5 +1,4 @@
 import { Box, Typography, useTheme } from '@mui/material';
-import { useThemeMode } from '../theme/ThemeContext';
 
 interface RadarSkill {
     label: string;
@@ -12,8 +11,6 @@ interface RadarSkill {
  */
 const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: number }) => {
     const theme = useTheme();
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
 
     const cx = size / 2;
     const cy = size / 2;
@@ -33,12 +30,14 @@ const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: numbe
         .map((s, i) => point(i, (radius * s.value) / 100).join(','))
         .join(' ');
 
-    const gridColor = isLight ? 'rgba(100,116,139,0.25)' : 'rgba(148,163,184,0.15)';
-    const labelColor = isLight ? '#334155' : '#cbd5e1';
+    const gridColor = 'rgba(100,116,139,0.25)';
+    const labelColor = '#334155';
 
     return (
         <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Engineering skill radar chart">
+            {/* extra horizontal room so long side labels are never clipped; scales down on small screens */}
+            <svg viewBox={`-80 0 ${size + 160} ${size}`} role="img" aria-label="Engineering skill radar chart"
+                style={{ width: '100%', maxWidth: size + 160, height: 'auto', display: 'block' }}>
                 {/* grid rings */}
                 {[0.25, 0.5, 0.75, 1].map((f) => (
                     <polygon
@@ -58,8 +57,8 @@ const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: numbe
                 {/* skill polygon with glow */}
                 <polygon
                     points={skillPolygon}
-                    fill={isLight ? 'rgba(99,102,241,0.2)' : 'rgba(129,140,248,0.25)'}
-                    stroke={isLight ? '#6366f1' : '#818cf8'}
+                    fill={'rgba(99,102,241,0.2)'}
+                    stroke={'#6366f1'}
                     strokeWidth={2.5}
                     strokeLinejoin="round"
                 />
@@ -68,8 +67,8 @@ const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: numbe
                     const [x, y] = point(i, (radius * s.value) / 100);
                     return (
                         <circle key={i} cx={x} cy={y} r={4.5}
-                            fill={isLight ? '#6366f1' : '#818cf8'}
-                            stroke={isLight ? '#ffffff' : '#0f172a'}
+                            fill={'#6366f1'}
+                            stroke={'#ffffff'}
                             strokeWidth={2} />
                     );
                 })}
@@ -90,7 +89,7 @@ const RadarChart = ({ skills, size = 360 }: { skills: RadarSkill[]; size?: numbe
                             <text
                                 x={x} y={y + 10}
                                 textAnchor="middle" dominantBaseline="middle"
-                                fill={isLight ? '#4f46e5' : '#818cf8'}
+                                fill={'#4f46e5'}
                                 style={{ fontSize: 12, fontWeight: 800, fontFamily: 'Outfit, sans-serif' }}
                             >
                                 {s.value}%

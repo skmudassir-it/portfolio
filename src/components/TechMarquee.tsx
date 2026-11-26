@@ -41,9 +41,9 @@ const TechMarquee = () => {
         <Box component="section" sx={{
             position: 'relative', zIndex: 1, py: 6, px: 2,
             overflow: 'hidden', width: '100%',
-            bgcolor: 'rgba(255,255,255,0.02)',
-            borderTop: '1px solid rgba(255,255,255,0.06)',
-            borderBottom: '1px solid rgba(255,255,255,0.06)'
+            bgcolor: 'rgba(255,255,255,0.7)',
+            borderTop: '1px solid rgba(15,23,42,0.08)',
+            borderBottom: '1px solid rgba(15,23,42,0.08)'
         }}>
             <Typography sx={{
                 textAlign: 'center', color: 'text.secondary', fontWeight: 800,
@@ -71,7 +71,7 @@ const TechMarquee = () => {
                             gap: 1.5, minWidth: 90,
                             transition: 'all 0.3s',
                             '&:hover': {
-                                '& svg': { transform: 'scale(1.2)', filter: 'drop-shadow(0 0 12px rgba(129,140,248,0.5))' },
+                                '& svg': { transform: 'scale(1.2)', filter: 'drop-shadow(0 0 12px rgba(79, 70, 229,0.5))' },
                                 '& .marquee-label': { color: theme.palette.primary.main }
                             }
                         }}>
@@ -81,7 +81,7 @@ const TechMarquee = () => {
                                 height="44"
                                 fill="currentColor"
                                 style={{
-                                    color: '#94a3b8', transition: 'all 0.3s'
+                                    color: '#64748b', transition: 'all 0.3s'
                                 }}
                                 aria-label={tech.name}
                             >

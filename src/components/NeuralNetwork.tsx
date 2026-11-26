@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
  * Animated neural network background — lightweight canvas particle network
  * Nodes pulse with data flow along connections, AI/ML theme.
  */
-const NeuralNetwork = ({ opacity = 0.55, color = '#818cf8' }: { opacity?: number; color?: string }) => {
+const NeuralNetwork = ({ opacity = 0.55, color = '#4f46e5' }: { opacity?: number; color?: string }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     useEffect(() => {
@@ -48,7 +48,7 @@ const NeuralNetwork = ({ opacity = 0.55, color = '#818cf8' }: { opacity?: number
                     const dist = Math.hypot(dx, dy);
                     if (dist < CONNECT_DIST) {
                         const alpha = (1 - dist / CONNECT_DIST) * opacity * 0.5;
-                        ctx.strokeStyle = `rgba(129, 140, 248, ${alpha})`;
+                        ctx.strokeStyle = `rgba(79, 70, 229, ${alpha})`;
                         ctx.lineWidth = 0.6;
                         ctx.beginPath();
                         ctx.moveTo(nodes[i].x, nodes[i].y);
@@ -68,8 +68,8 @@ const NeuralNetwork = ({ opacity = 0.55, color = '#818cf8' }: { opacity?: number
                 const pulse = 0.5 + 0.5 * Math.sin(Date.now() / 600 + n.x / 40);
                 const a = 0.35 + pulse * 0.5;
                 const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.r * 3);
-                g.addColorStop(0, `rgba(129, 140, 248, ${a})`);
-                g.addColorStop(1, 'rgba(129, 140, 248, 0)');
+                g.addColorStop(0, `rgba(79, 70, 229, ${a})`);
+                g.addColorStop(1, 'rgba(79, 70, 229, 0)');
                 ctx.fillStyle = g;
                 ctx.beginPath();
                 ctx.arc(n.x, n.y, n.r * 3, 0, Math.PI * 2);

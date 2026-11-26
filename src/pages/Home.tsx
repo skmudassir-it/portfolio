@@ -8,7 +8,6 @@ import TechIcon from '../components/TechIcon';
 import RadarChart from '../components/RadarChart';
 import WorkflowInfographic from '../components/WorkflowInfographic';
 import FlagshipShowcase from '../components/arch/FlagshipShowcase';
-import { useThemeMode } from '../theme/ThemeContext';
 import {
     Card, CardContent, Chip, Stack, Box, Typography, Avatar, Button,
     useTheme, alpha, Paper, Divider, LinearProgress
@@ -17,17 +16,15 @@ import {
 
 const Home = () => {
     const theme = useTheme();
-    const { resolved: themeMode } = useThemeMode();
-    const isLight = themeMode === 'light';
     // theme-aware surface colors
-    const cardBg = isLight ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.04)';
-    const cardBorder = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)';
-    const terminalBg = isLight ? 'rgba(248,250,252,0.95)' : 'rgba(2,6,23,0.85)';
-    const terminalBorder = isLight ? 'rgba(99,102,241,0.3)' : 'rgba(129,140,248,0.25)';
-    const softText = isLight ? '#334155' : '#cbd5e1';
-    const monoGreen = isLight ? '#059669' : '#34d399';
-    const monoAccent = isLight ? '#4f46e5' : '#818cf8';
-    const monoAmber = isLight ? '#d97706' : '#fbbf24';
+    const cardBg = 'rgba(255,255,255,0.8)';
+    const cardBorder = 'rgba(15,23,42,0.1)';
+    const terminalBg = 'rgba(248,250,252,0.95)';
+    const terminalBorder = 'rgba(99,102,241,0.3)';
+    const softText = '#334155';
+    const monoGreen = '#059669';
+    const monoAccent = '#4f46e5';
+    const monoAmber = '#d97706';
 
     const techStack = [
         { name: 'N8N', slug: 'n8n', icon: '/skills/N8n-logo-new.svg.png', desc: 'Workflow Automation' },
@@ -67,7 +64,7 @@ const Home = () => {
             slug: 'backend-apis',
             priority: 'HIGH',
             icon: <Code2 size={20} />,
-            gradient: 'linear-gradient(135deg, #818cf8, #22d3ee)',
+            gradient: 'linear-gradient(135deg, #4f46e5, #0891b2)',
             skills: [
                 'Python (FastAPI/Flask)', 'TypeScript / Node.js', 'RESTful APIs', 'gRPC',
                 'System Design', 'Microservices', 'OAuth2 / JWT', 'DSA (LeetCode)',
@@ -79,7 +76,7 @@ const Home = () => {
             slug: 'data-databases',
             priority: 'HIGH',
             icon: <Database size={20} />,
-            gradient: 'linear-gradient(135deg, #22d3ee, #34d399)',
+            gradient: 'linear-gradient(135deg, #0891b2, #059669)',
             skills: [
                 'PostgreSQL', 'SQL Optimization', 'MongoDB', 'Redis',
                 'Pandas / Polars', 'Apache Spark', 'ETL Pipelines', 'Airflow',
@@ -91,7 +88,7 @@ const Home = () => {
             slug: 'devops-cloud',
             priority: 'HIGH',
             icon: <Cloud size={20} />,
-            gradient: 'linear-gradient(135deg, #f59e0b, #f472b6)',
+            gradient: 'linear-gradient(135deg, #d97706, #7c3aed)',
             skills: [
                 'Docker', 'Kubernetes', 'AWS / GCP', 'Nginx / Caddy',
                 'CI/CD Pipelines', 'GitHub Actions', 'Terraform / IaC', 'Prometheus',
@@ -103,7 +100,7 @@ const Home = () => {
             slug: 'enterprise-security',
             priority: 'MEDIUM',
             icon: <ShieldCheck size={20} />,
-            gradient: 'linear-gradient(135deg, #34d399, #22d3ee)',
+            gradient: 'linear-gradient(135deg, #059669, #0891b2)',
             skills: [
                 'OAuth2 / OpenID', 'SAML / SSO', 'Active Directory', 'Reverse Proxies',
                 'VPN / VPC Peering', 'Secure Auth Flows', 'Secrets Management', 'RBAC',
@@ -115,7 +112,7 @@ const Home = () => {
             slug: 'ai-machine-learning',
             priority: 'HIGH',
             icon: <BrainCircuit size={20} />,
-            gradient: 'linear-gradient(135deg, #f472b6, #818cf8)',
+            gradient: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
             skills: [
                 'Scikit-learn', 'TensorFlow / Keras', 'PyTorch', 'Computer Vision',
                 'NLP & Transformers', 'ML Model Deployment', 'Feature Engineering',
@@ -127,7 +124,7 @@ const Home = () => {
             slug: 'client-delivery',
             priority: 'HIGH',
             icon: <Send size={20} />,
-            gradient: 'linear-gradient(135deg, #f472b6, #f59e0b)',
+            gradient: 'linear-gradient(135deg, #7c3aed, #d97706)',
             skills: [
                 'Requirement Gathering', 'Client Communication', 'Technical Writing',
                 'Architecture Diagrams', 'docker-compose Setup Guides', 'API Documentation',
@@ -146,12 +143,12 @@ const Home = () => {
             {/* Gradient orbs */}
             <Box sx={{
                 position: 'absolute', top: '-10%', left: '-10%', width: '40%', height: '40%',
-                background: 'radial-gradient(circle, rgba(129,140,248,0.15), transparent 70%)',
+                background: 'radial-gradient(circle, rgba(79, 70, 229,0.15), transparent 70%)',
                 borderRadius: '50%', filter: 'blur(80px)', zIndex: 0, pointerEvents: 'none'
             }} />
             <Box sx={{
                 position: 'absolute', bottom: '10%', right: '-5%', width: '30%', height: '30%',
-                background: 'radial-gradient(circle, rgba(244,114,182,0.12), transparent 70%)',
+                background: 'radial-gradient(circle, rgba(124, 58, 237,0.12), transparent 70%)',
                 borderRadius: '50%', filter: 'blur(80px)', zIndex: 0, pointerEvents: 'none'
             }} />
 
@@ -167,18 +164,18 @@ const Home = () => {
                         <Box sx={{ position: 'relative', display: 'inline-block', mb: 3 }}>
                             <Box sx={{
                                 position: 'absolute', inset: -8, borderRadius: '50%',
-                                background: 'conic-gradient(from 0deg, #818cf8, #f472b6, #22d3ee, #818cf8)',
+                                background: 'conic-gradient(from 0deg, #4f46e5, #7c3aed, #0891b2, #4f46e5)',
                                 animation: 'spin 6s linear infinite',
                                 '@keyframes spin': { to: { transform: 'rotate(360deg)' } },
                             }} />
                             <Avatar
                                 src="/mudassir-image.jpeg"
                                 alt="Mudassir Shaik — Software Engineer & Machine Learning Engineer"
-                                sx={{ width: 140, height: 140, border: '4px solid #0f172a', position: 'relative' }}
+                                sx={{ width: 140, height: 140, border: '4px solid #ffffff', boxShadow: '0 12px 30px -10px rgba(79,70,229,0.45)', position: 'relative' }}
                             />
                             <Box sx={{
                                 position: 'absolute', bottom: 6, right: 6, width: 22, height: 22,
-                                borderRadius: '50%', bgcolor: '#34d399', border: '3px solid #0f172a'
+                                borderRadius: '50%', bgcolor: '#059669', border: '3px solid #ffffff'
                             }} />
                         </Box>
 
@@ -205,9 +202,9 @@ const Home = () => {
                                 icon={<Cloud size={14} />}
                                 label="CLOUD / DEVOPS"
                                 sx={{
-                                    bgcolor: alpha('#22d3ee', 0.15),
-                                    color: '#22d3ee', fontWeight: 800, letterSpacing: '0.15em',
-                                    fontSize: '0.7rem', border: '1px solid rgba(34,211,238,0.3)'
+                                    bgcolor: alpha('#0891b2', 0.15),
+                                    color: '#0891b2', fontWeight: 800, letterSpacing: '0.15em',
+                                    fontSize: '0.7rem', border: '1px solid rgba(8, 145, 178,0.3)'
                                 }}
                             />
                         </Box>
@@ -215,7 +212,7 @@ const Home = () => {
                         <Typography variant="h1" sx={{
                             fontWeight: 900, fontSize: { xs: '2.8rem', md: '4.2rem' },
                             letterSpacing: '-0.02em', lineHeight: 1.15,
-                            background: 'linear-gradient(135deg, #818cf8 0%, #f472b6 50%, #22d3ee 100%)',
+                            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #0891b2 100%)',
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                             mb: 1
                         }}>
@@ -235,9 +232,9 @@ const Home = () => {
                             <Button
                                 component={Link} to="/projects" variant="contained" size="large" endIcon={<ArrowRight />}
                                 sx={{
-                                    background: 'linear-gradient(135deg, #818cf8, #f472b6, #22d3ee)',
+                                    background: 'linear-gradient(135deg, #4f46e5, #7c3aed, #0891b2)',
                                     fontWeight: 800, px: 4, py: 1.5, borderRadius: 3,
-                                    color: '#0f172a', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 30px rgba(129,140,248,0.4)' }
+                                    color: '#ffffff', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 30px rgba(79, 70, 229,0.4)' }
                                 }}
                             >
                                 Explore My Work
@@ -257,15 +254,15 @@ const Home = () => {
                             borderRadius: 3, backdropFilter: 'blur(12px)',
                             fontFamily: 'monospace', fontSize: '0.8rem'
                         }}>
-                            <Box sx={{ px: 2, py: 1, borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', gap: 1 }}>
-                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#f87171' }} />
-                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#fbbf24' }} />
-                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#34d399' }} />
+                            <Box sx={{ px: 2, py: 1, borderBottom: '1px solid rgba(15,23,42,0.08)', display: 'flex', alignItems: 'center', gap: 1 }}>
+                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#dc2626' }} />
+                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#d97706' }} />
+                                <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#059669' }} />
                                 <Typography sx={{ ml: 1, color: '#64748b', fontSize: '0.7rem', fontFamily: 'monospace' }}>mudassir@ml-engineer ~ %</Typography>
                             </Box>
                             <Box sx={{ p: 2, color: softText, lineHeight: 1.9 }}>
                                 <Box><span style={{ color: monoAccent }}>$ whoami</span></Box>
-                                <Box sx={{ color: softText === '#334155' ? '#1e293b' : '#e2e8f0' }}>Software Engineer · Machine Learning Engineer</Box>
+                                <Box sx={{ color: '#1e293b' }}>Software Engineer · Machine Learning Engineer</Box>
                                 <Box sx={{ mt: 1 }}><span style={{ color: monoAccent }}>$ cat deployment.txt</span></Box>
                                 <Box sx={{ color: monoGreen }}>
                                     - Backend APIs & System Design (Python / Node)<br />
@@ -284,13 +281,13 @@ const Home = () => {
                             {stats.map((s, i) => (
                                 <motion.div key={s.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + i * 0.1 }}>
                                     <Card variant="outlined" sx={{
-                                        borderRadius: 3, bgcolor: 'rgba(255,255,255,0.04)',
-                                        borderColor: 'rgba(255,255,255,0.1)', backdropFilter: 'blur(8px)',
-                                        textAlign: 'center', py: 2, '&:hover': { borderColor: 'primary.main', bgcolor: 'rgba(129,140,248,0.08)' }
+                                        borderRadius: 3, bgcolor: 'rgba(255,255,255,0.7)',
+                                        borderColor: 'rgba(15,23,42,0.08)', backdropFilter: 'blur(8px)',
+                                        textAlign: 'center', py: 2, '&:hover': { borderColor: 'primary.main', bgcolor: 'rgba(79, 70, 229,0.08)' }
                                     }}>
                                         <Typography sx={{
                                             fontWeight: 900, fontSize: '1.6rem',
-                                            background: 'linear-gradient(135deg, #818cf8, #f472b6)',
+                                            background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
                                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
                                         }}>
                                             {s.value}
@@ -314,7 +311,7 @@ const Home = () => {
                                 sx={{
                                     mt: 3, borderRadius: 3, display: 'flex', alignItems: 'center', gap: 2,
                                     flexWrap: { xs: 'wrap', sm: 'nowrap' }, justifyContent: 'center',
-                                    bgcolor: 'rgba(255,255,255,0.04)', borderColor: 'rgba(129,140,248,0.3)',
+                                    bgcolor: 'rgba(255,255,255,0.7)', borderColor: 'rgba(79, 70, 229,0.3)',
                                     backdropFilter: 'blur(8px)', p: 2
                                 }}
                             >
@@ -364,7 +361,7 @@ const Home = () => {
                     <Typography sx={{ color: 'primary.main', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.75rem', mb: 1 }}>
                         Business Impact
                     </Typography>
-                    <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>Engineering for <Box component="span" sx={{ background: 'linear-gradient(135deg,#818cf8,#f472b6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Growth & ROI</Box></Typography>
+                    <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>Engineering for <Box component="span" sx={{ background: 'linear-gradient(135deg,#4f46e5,#7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Growth & ROI</Box></Typography>
                     <Typography sx={{ color: 'text.secondary', maxWidth: 640, mx: 'auto' }}>
                         Beyond code — I measure success in deployments shipped, revenue enabled, and businesses scaled.
                     </Typography>
@@ -379,8 +376,8 @@ const Home = () => {
                         {mlSkills.map(s => (
                             <Chip key={s.label} icon={s.icon} label={`${s.value}%`} size="small" sx={{
                                 fontWeight: 700, color: 'primary.main',
-                                bgcolor: 'rgba(129,140,248,0.1)',
-                                border: '1px solid rgba(129,140,248,0.3)'
+                                bgcolor: 'rgba(79, 70, 229,0.1)',
+                                border: '1px solid rgba(79, 70, 229,0.3)'
                             }} />
                         ))}
                     </Box>
@@ -392,22 +389,22 @@ const Home = () => {
                     gap: 2, maxWidth: 900, mx: 'auto', mt: 4
                 }}>
                     {[
-                        { value: '40+', label: 'Client Sites Shipped', icon: <Rocket size={18} />, grad: 'linear-gradient(135deg, #818cf8, #22d3ee)' },
-                        { value: '24/7', label: 'Uptime SLA Delivered', icon: <ShieldCheck size={18} />, grad: 'linear-gradient(135deg, #34d399, #22d3ee)' },
-                        { value: '10×', label: 'Cost Reduction via Slim Deploys', icon: <TrendingUp size={18} />, grad: 'linear-gradient(135deg, #f472b6, #818cf8)' },
-                        { value: '100%', label: 'On-time Delivery Record', icon: <DollarSign size={18} />, grad: 'linear-gradient(135deg, #f59e0b, #f472b6)' },
+                        { value: '40+', label: 'Client Sites Shipped', icon: <Rocket size={18} />, grad: 'linear-gradient(135deg, #4f46e5, #0891b2)' },
+                        { value: '24/7', label: 'Uptime SLA Delivered', icon: <ShieldCheck size={18} />, grad: 'linear-gradient(135deg, #059669, #0891b2)' },
+                        { value: '10×', label: 'Cost Reduction via Slim Deploys', icon: <TrendingUp size={18} />, grad: 'linear-gradient(135deg, #7c3aed, #4f46e5)' },
+                        { value: '100%', label: 'On-time Delivery Record', icon: <DollarSign size={18} />, grad: 'linear-gradient(135deg, #d97706, #7c3aed)' },
                     ].map((m, i) => (
                         <motion.div key={m.label} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 + i * 0.08 }}>
                             <Card variant="outlined" sx={{
                                 borderRadius: 3, textAlign: 'center', py: 2.5, px: 1.5, height: '100%',
                                 bgcolor: cardBg, borderColor: cardBorder,
                                 transition: 'all 0.3s',
-                                '&:hover': { transform: 'translateY(-4px)', borderColor: 'primary.main', boxShadow: '0 10px 30px rgba(129,140,248,0.2)' }
+                                '&:hover': { transform: 'translateY(-4px)', borderColor: 'primary.main', boxShadow: '0 10px 30px rgba(79, 70, 229,0.2)' }
                             }}>
                                 <Box sx={{
                                     width: 38, height: 38, borderRadius: 2, mx: 'auto', mb: 1.5,
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    background: m.grad, color: '#0f172a'
+                                    background: m.grad, color: '#ffffff'
                                 }}>
                                     {m.icon}
                                 </Box>
@@ -431,7 +428,7 @@ const Home = () => {
                             How I Work
                         </Typography>
                         <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>
-                            From Discovery to <Box component="span" sx={{ background: 'linear-gradient(135deg,#34d399,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Delivered Value</Box>
+                            From Discovery to <Box component="span" sx={{ background: 'linear-gradient(135deg,#059669,#0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Delivered Value</Box>
                         </Typography>
                         <Typography sx={{ color: 'text.secondary', maxWidth: 620, mx: 'auto' }}>
                             A proven, repeatable delivery pipeline — the same rigor I apply to every client engagement.
@@ -449,7 +446,7 @@ const Home = () => {
                             Skill Matrix
                         </Typography>
                         <Typography variant="h3" sx={{ fontWeight: 800, mb: 2 }}>
-                            Engineering <Box component="span" sx={{ background: 'linear-gradient(135deg,#34d399,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Skill Matrix</Box>
+                            Engineering <Box component="span" sx={{ background: 'linear-gradient(135deg,#059669,#0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Skill Matrix</Box>
                         </Typography>
                         <Typography sx={{ color: 'text.secondary', maxWidth: 600, mx: 'auto' }}>
                             Six disciplines, sixty capabilities — from backend systems to enterprise deployments.
@@ -467,32 +464,32 @@ const Home = () => {
                                         '&:hover': {
                                             transform: 'translateY(-6px)',
                                             borderColor: 'primary.main',
-                                            boxShadow: '0 12px 40px rgba(129,140,248,0.2)',
-                                            bgcolor: 'rgba(129,140,248,0.06)'
+                                            boxShadow: '0 12px 40px rgba(79, 70, 229,0.2)',
+                                            bgcolor: 'rgba(79, 70, 229,0.06)'
                                         }
                                     }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
                                             <Box sx={{
                                                 width: 42, height: 42, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                background: group.gradient, color: '#0f172a', flexShrink: 0
+                                                background: group.gradient, color: '#ffffff', flexShrink: 0
                                             }}>
                                                 {group.icon}
                                             </Box>
                                             <Typography variant="h6" sx={{ fontWeight: 800, fontSize: '1.05rem', flexGrow: 1 }}>{group.title}</Typography>
                                             <Chip label={group.priority} size="small" sx={{
                                                 fontSize: '0.6rem', fontWeight: 900, letterSpacing: '0.1em',
-                                                color: group.priority === 'HIGH' ? '#34d399' : '#fbbf24',
-                                                bgcolor: group.priority === 'HIGH' ? 'rgba(52,211,153,0.1)' : 'rgba(251,191,36,0.1)',
-                                                border: `1px solid ${group.priority === 'HIGH' ? 'rgba(52,211,153,0.3)' : 'rgba(251,191,36,0.3)'}`
+                                                color: group.priority === 'HIGH' ? '#059669' : '#d97706',
+                                                bgcolor: group.priority === 'HIGH' ? 'rgba(5, 150, 105,0.1)' : 'rgba(217, 119, 6,0.1)',
+                                                border: `1px solid ${group.priority === 'HIGH' ? 'rgba(5, 150, 105,0.3)' : 'rgba(217, 119, 6,0.3)'}`
                                             }} />
                                         </Box>
                                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
                                             {group.skills.map((skill) => (
                                                 <Chip key={skill} label={skill} size="small" sx={{
                                                     fontSize: '0.68rem', fontWeight: 600,
-                                                    bgcolor: 'rgba(255,255,255,0.06)', color: 'text.secondary',
-                                                    border: '1px solid rgba(255,255,255,0.08)',
-                                                    '&:hover': { bgcolor: 'rgba(129,140,248,0.15)', color: 'primary.main', borderColor: 'primary.main' }
+                                                    bgcolor: 'rgba(255,255,255,0.7)', color: 'text.secondary',
+                                                    border: '1px solid rgba(15,23,42,0.08)',
+                                                    '&:hover': { bgcolor: 'rgba(79, 70, 229,0.15)', color: 'primary.main', borderColor: 'primary.main' }
                                                 }} />
                                             ))}
                                         </Box>
@@ -519,7 +516,7 @@ const Home = () => {
                         <Typography sx={{ color: 'secondary.main', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.75rem', mb: 1 }}>
                             Technical Range
                         </Typography>
-                        <Typography variant="h3" sx={{ fontWeight: 800 }}>Solving Problems with <Box component="span" sx={{ background: 'linear-gradient(135deg,#f472b6,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Modern Tech</Box></Typography>
+                        <Typography variant="h3" sx={{ fontWeight: 800 }}>Solving Problems with <Box component="span" sx={{ background: 'linear-gradient(135deg,#7c3aed,#0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Modern Tech</Box></Typography>
                     </Box>
 
                     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: { xs: 2, lg: 3 } }}>
@@ -534,8 +531,8 @@ const Home = () => {
                                         '&:hover': {
                                             transform: 'translateY(-6px)',
                                             borderColor: 'primary.main',
-                                            boxShadow: '0 12px 40px rgba(129,140,248,0.25)',
-                                            bgcolor: 'rgba(129,140,248,0.08)'
+                                            boxShadow: '0 12px 40px rgba(79, 70, 229,0.25)',
+                                            bgcolor: 'rgba(79, 70, 229,0.08)'
                                         }
                                     }}>
                                         {tech.icon.startsWith('svg:') ? (
@@ -544,7 +541,7 @@ const Home = () => {
                                             </Box>
                                         ) : (
                                             <Avatar src={tech.icon} alt={`${tech.name} — ${tech.desc}`} variant="rounded"
-                                                sx={{ width: { xs: 44, sm: 64 }, height: { xs: 44, sm: 64 }, mx: 'auto', mb: 1, bgcolor: 'rgba(255,255,255,0.08)', p: 1 }} />
+                                                sx={{ width: { xs: 44, sm: 64 }, height: { xs: 44, sm: 64 }, mx: 'auto', mb: 1, bgcolor: 'rgba(255,255,255,0.7)', p: 1 }} />
                                         )}
                                         <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5, fontSize: { xs: '0.95rem', sm: '1.25rem' } }}>{tech.name}</Typography>
                                         <Typography sx={{ color: 'text.secondary', fontSize: { xs: '0.72rem', sm: '0.9rem' }, mb: 1 }}>{tech.desc}</Typography>
@@ -564,7 +561,7 @@ const Home = () => {
             <Box component="section" sx={{ position: 'relative', zIndex: 1, py: 8, px: 2, textAlign: 'center' }}>
                 <Box sx={{ maxWidth: 800, mx: 'auto' }}>
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1 }}>
-                        <BrainCircuit size={44} style={{ color: '#818cf8', marginBottom: 16 }} />
+                        <BrainCircuit size={44} style={{ color: '#4f46e5', marginBottom: 16 }} />
                         <Typography variant="h4" sx={{ fontWeight: 700, fontStyle: 'italic', lineHeight: 1.4, mb: 3 }}>
                             "The best deployed software is the kind clients forget is software — it just works, on their infrastructure, at their scale."
                         </Typography>
@@ -581,7 +578,7 @@ const Home = () => {
                             <Typography sx={{ color: 'primary.main', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.75rem', mb: 1 }}>
                                 My Journey
                             </Typography>
-                            <Typography variant="h3" sx={{ fontWeight: 800 }}>Experience <Box component="span" sx={{ background: 'linear-gradient(135deg,#818cf8,#f472b6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>& Growth</Box></Typography>
+                            <Typography variant="h3" sx={{ fontWeight: 800 }}>Experience <Box component="span" sx={{ background: 'linear-gradient(135deg,#4f46e5,#7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>& Growth</Box></Typography>
                         </Box>
                         <Button component={Link} to="/experience" variant="outlined" endIcon={<ArrowRight />} sx={{ borderRadius: 3, fontWeight: 700 }}>
                             Full Resume
@@ -595,15 +592,15 @@ const Home = () => {
                                     <Card variant="outlined" sx={{
                                         borderRadius: 4, height: '100%', textAlign: 'center', p: 3,
                                         bgcolor: cardBg, borderColor: cardBorder,
-                                        borderTop: `4px solid ${idx % 2 === 0 ? '#818cf8' : '#f472b6'}`,
+                                        borderTop: `4px solid ${idx % 2 === 0 ? '#4f46e5' : '#7c3aed'}`,
                                         backdropFilter: 'blur(8px)', transition: 'all 0.3s',
-                                        '&:hover': { transform: 'translateY(-6px)', borderTopColor: '#22d3ee', boxShadow: '0 12px 40px rgba(34,211,238,0.2)' }
+                                        '&:hover': { transform: 'translateY(-6px)', borderTopColor: '#0891b2', boxShadow: '0 12px 40px rgba(8, 145, 178,0.2)' }
                                     }}>
                                         <Avatar src={exp.image} alt={`${exp.company} — ${exp.role}`} variant="rounded"
-                                            sx={{ width: 72, height: 72, mx: 'auto', mb: 2, bgcolor: 'rgba(255,255,255,0.08)', p: 1 }} />
+                                            sx={{ width: 72, height: 72, mx: 'auto', mb: 2, bgcolor: 'rgba(255,255,255,0.7)', p: 1 }} />
                                         <Typography variant="h6" sx={{ fontWeight: 800, mb: 0.5 }}>{exp.role}</Typography>
                                         <Typography sx={{ color: 'text.secondary', fontWeight: 600, mb: 1 }}>{exp.company}</Typography>
-                                        <Chip label={exp.period} size="small" sx={{ fontWeight: 700, color: 'primary.main', bgcolor: 'rgba(129,140,248,0.12)' }} />
+                                        <Chip label={exp.period} size="small" sx={{ fontWeight: 700, color: 'primary.main', bgcolor: 'rgba(79, 70, 229,0.12)' }} />
                                     </Card>
                                 </Link>
                             </motion.div>
@@ -620,10 +617,10 @@ const Home = () => {
                             <Typography sx={{ color: 'primary.main', fontWeight: 900, letterSpacing: '0.3em', textTransform: 'uppercase', fontSize: '0.75rem', mb: 1 }}>
                                 Portfolio
                             </Typography>
-                            <Typography variant="h3" sx={{ fontWeight: 800 }}>Featured <Box component="span" sx={{ background: 'linear-gradient(135deg,#22d3ee,#818cf8)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Creations</Box></Typography>
+                            <Typography variant="h3" sx={{ fontWeight: 800 }}>Featured <Box component="span" sx={{ background: 'linear-gradient(135deg,#0891b2,#4f46e5)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Creations</Box></Typography>
                         </Box>
                         <Button component={Link} to="/projects" variant="contained" endIcon={<ArrowRight />}
-                            sx={{ background: 'linear-gradient(135deg, #22d3ee, #818cf8)', color: '#0f172a', fontWeight: 800, borderRadius: 3, px: 3 }}>
+                            sx={{ background: 'linear-gradient(135deg, #0891b2, #4f46e5)', color: '#ffffff', fontWeight: 800, borderRadius: 3, px: 3 }}>
                             View All Projects
                         </Button>
                     </Box>
@@ -639,10 +636,10 @@ const Home = () => {
                                     borderRadius: 4, overflow: 'hidden', height: '100%',
                                     bgcolor: cardBg, borderColor: cardBorder,
                                     backdropFilter: 'blur(8px)', transition: 'all 0.3s',
-                                    '&:hover': { transform: 'translateY(-6px)', borderColor: 'secondary.main', boxShadow: '0 12px 40px rgba(244,114,182,0.25)' }
+                                    '&:hover': { transform: 'translateY(-6px)', borderColor: 'secondary.main', boxShadow: '0 12px 40px rgba(124, 58, 237,0.25)' }
                                 }}>
                                     <CardContent sx={{ p: 0 }}>
-                                        <Box sx={{ position: 'relative', height: 200, bgcolor: 'rgba(255,255,255,0.06)', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3 }}>
+                                        <Box sx={{ position: 'relative', height: 200, bgcolor: 'rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', p: 3 }}>
                                             <Box component="img" src={project.image} alt={project.name}
                                                 sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', transition: 'transform 0.6s', '&:hover': { transform: 'scale(1.08)' } }} />
                                         </Box>
@@ -664,23 +661,23 @@ const Home = () => {
             <Box component="section" sx={{ position: 'relative', zIndex: 1, py: 8, px: 2 }}>
                 <Card variant="outlined" sx={{
                     maxWidth: 900, mx: 'auto', borderRadius: 5, textAlign: 'center', p: { xs: 4, md: 7 },
-                    bgcolor: 'rgba(255,255,255,0.04)', borderColor: 'rgba(129,140,248,0.25)',
+                    bgcolor: 'rgba(255,255,255,0.7)', borderColor: 'rgba(79, 70, 229,0.25)',
                     backdropFilter: 'blur(10px)', position: 'relative', overflow: 'hidden'
                 }}>
                     <Box sx={{
                         position: 'absolute', top: -80, left: '50%', transform: 'translateX(-50%)',
-                        width: 400, height: 200, background: 'radial-gradient(ellipse, rgba(129,140,248,0.2), transparent 70%)', pointerEvents: 'none'
+                        width: 400, height: 200, background: 'radial-gradient(ellipse, rgba(79, 70, 229,0.2), transparent 70%)', pointerEvents: 'none'
                     }} />
                     <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
-                        <Send size={40} style={{ color: '#f472b6', marginBottom: 16 }} />
+                        <Send size={40} style={{ color: '#7c3aed', marginBottom: 16 }} />
                         <Typography variant="h3" sx={{ fontWeight: 900, mb: 2 }}>
-                            Ready to Deploy <Box component="span" sx={{ background: 'linear-gradient(135deg,#818cf8,#f472b6,#22d3ee)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Enterprise Solutions?</Box>
+                            Ready to Deploy <Box component="span" sx={{ background: 'linear-gradient(135deg,#4f46e5,#7c3aed,#0891b2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Enterprise Solutions?</Box>
                         </Typography>
                         <Typography sx={{ color: 'text.secondary', mb: 4, fontSize: '1.05rem' }}>
                             Let's collaborate on your next enterprise integration, data platform, or AI deployment — I'm just a click away.
                         </Typography>
                         <Button component={Link} to="/contact" variant="contained" size="large" endIcon={<Send />}
-                            sx={{ background: 'linear-gradient(135deg, #818cf8, #f472b6, #22d3ee)', color: '#0f172a', fontWeight: 800, px: 5, py: 1.6, borderRadius: 3 }}>
+                            sx={{ background: 'linear-gradient(135deg, #4f46e5, #7c3aed, #0891b2)', color: '#ffffff', fontWeight: 800, px: 5, py: 1.6, borderRadius: 3 }}>
                             Get In Touch
                         </Button>
                     </motion.div>

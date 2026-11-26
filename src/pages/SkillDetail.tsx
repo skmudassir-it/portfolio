@@ -2,7 +2,6 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, TrendingUp, Clock, BarChart3, Target, Zap, CheckCircle2, Lightbulb } from 'lucide-react';
 import { Box, Typography, Card, CardContent, Chip, useTheme } from '@mui/material';
-import { useThemeMode } from '../theme/ThemeContext';
 
 /**
  * Skill detail pages — one per skill matrix card.
@@ -31,7 +30,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'backend-apis': {
         title: 'Backend & APIs',
         tagline: 'Production-grade systems engineering',
-        color: '#818cf8',
+        color: '#4f46e5',
         overview: 'Designing and shipping REST/gRPC APIs, microservices and system architectures that power enterprise products — written in Python and TypeScript.',
         metrics: [
             { label: 'Development Speed', value: '3.5×', desc: 'faster API delivery with FastAPI + typed contracts', icon: <Clock size={18} /> },
@@ -51,7 +50,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'data-databases': {
         title: 'Data & Databases',
         tagline: 'From raw data to decisions',
-        color: '#22d3ee',
+        color: '#0891b2',
         overview: 'Building the data layer — PostgreSQL/MongoDB schemas, optimized SQL, ETL pipelines and warehouses that turn raw data into business intelligence.',
         metrics: [
             { label: 'Query Speed', value: '20×', desc: 'faster reports with index tuning & query rewrite', icon: <Zap size={18} /> },
@@ -71,7 +70,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'devops-cloud': {
         title: 'DevOps & Cloud',
         tagline: 'Ship fast, run reliably',
-        color: '#f59e0b',
+        color: '#d97706',
         overview: 'Containerization (Docker/K8s), cloud infrastructure (AWS/GCP) and CI/CD — deployments that are fast, reproducible and self-healing.',
         metrics: [
             { label: 'Deploy Time', value: '10×', desc: 'faster releases via slim images + CI/CD', icon: <Zap size={18} /> },
@@ -91,7 +90,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'enterprise-security': {
         title: 'Enterprise Security',
         tagline: 'Secure by design, compliant by default',
-        color: '#34d399',
+        color: '#059669',
         overview: 'OAuth2/OIDC, SAML/SSO, reverse proxies, secrets management and secure auth flows — enterprise-grade access control without the friction.',
         metrics: [
             { label: 'Onboarding Time', value: '3×', desc: 'faster user provisioning via SSO integration', icon: <Clock size={18} /> },
@@ -111,7 +110,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'ai-machine-learning': {
         title: 'AI & Machine Learning',
         tagline: 'Intelligence that compounds',
-        color: '#f472b6',
+        color: '#7c3aed',
         overview: 'Training and deploying ML models — predictions, automation and AI agents that do the work so teams focus on strategy.',
         metrics: [
             { label: 'Task Automation', value: '60%', desc: 'of repetitive work handed to AI agents', icon: <Zap size={18} /> },
@@ -131,7 +130,7 @@ const skillDetails: Record<string, SkillDetail> = {
     'client-delivery': {
         title: 'Client-Facing & Delivery',
         tagline: 'Communication that ships',
-        color: '#a78bfa',
+        color: '#6d28d9',
         overview: 'Requirement gathering, technical writing, architecture docs and stakeholder communication — the engineering skill that turns code into satisfied clients.',
         metrics: [
             { label: 'Rework', value: '-50%', desc: 'fewer misunderstood requirements with spec docs', icon: <Target size={18} /> },
@@ -153,8 +152,6 @@ const skillDetails: Record<string, SkillDetail> = {
 const SkillDetailPage = () => {
     const { slug } = useParams();
     const theme = useTheme();
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
     const skill = skillDetails[slug || ''];
 
     if (!skill) {
@@ -168,8 +165,8 @@ const SkillDetailPage = () => {
         );
     }
 
-    const cardBg = isLight ? 'rgba(255,255,255,0.8)' : 'rgba(255,255,255,0.04)';
-    const cardBorder = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)';
+    const cardBg = 'rgba(255,255,255,0.8)';
+    const cardBorder = 'rgba(15,23,42,0.1)';
 
     return (
         <Box sx={{ minHeight: '100vh', pt: '96px', pb: 8, px: 2, position: 'relative' }}>
@@ -195,8 +192,8 @@ const SkillDetailPage = () => {
                         }} />
                         <Chip label="PRODUCTIVITY FOCUSED" size="small" sx={{
                             fontWeight: 900, letterSpacing: '0.15em', fontSize: '0.6rem',
-                            color: isLight ? '#059669' : '#34d399', bgcolor: isLight ? 'rgba(5,150,105,0.1)' : 'rgba(52,211,153,0.1)',
-                            border: '1px solid rgba(52,211,153,0.3)'
+                            color: '#059669', bgcolor: 'rgba(5,150,105,0.1)',
+                            border: '1px solid rgba(5, 150, 105,0.3)'
                         }} />
                     </Box>
                     <Typography variant="h2" sx={{ fontWeight: 900, mb: 0.5 }}>{skill.title}</Typography>

@@ -1,5 +1,4 @@
 import { Box, Typography } from '@mui/material';
-import { useThemeMode } from '../../theme/ThemeContext';
 import type { Relation, Table } from '../../data/flagship';
 
 // Layout constants (SVG user units)
@@ -22,8 +21,6 @@ const tableHeight = (t: Table) => HEADER_H + BODY_PAD * 2 + t.columns.length * R
  * gutters between columns (each relation gets its own lane), so lines never cross a table.
  */
 const ERDiagram = ({ tables, relations }: { tables: Table[]; relations: Relation[] }) => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
 
     const ncols = Math.max(...tables.map((t) => t.col)) + 1;
     const nrows = Math.max(...tables.map((t) => t.row)) + 1;
@@ -45,7 +42,7 @@ const ERDiagram = ({ tables, relations }: { tables: Table[]; relations: Relation
     const laneCount: Record<number, number> = {};
     const takeLane = (g: number) => (laneCount[g] = (laneCount[g] ?? -1) + 1);
 
-    const line = isLight ? '#64748b' : '#94a3b8';
+    const line = '#64748b';
 
     const paths = relations.map((rel, i) => {
         const child = byId[rel.from];
@@ -108,16 +105,16 @@ const ERDiagram = ({ tables, relations }: { tables: Table[]; relations: Relation
                         return (
                             <g key={t.id}>
                                 <rect x={x} y={y} width={TABLE_W} height={h} rx={9}
-                                    fill={isLight ? '#ffffff' : '#0b1222'}
-                                    stroke={isLight ? 'rgba(15,23,42,0.14)' : 'rgba(255,255,255,0.14)'} />
+                                    fill={'#ffffff'}
+                                    stroke={'rgba(15,23,42,0.14)'} />
                                 <path d={`M ${x} ${y + HEADER_H} V ${y + 9} Q ${x} ${y} ${x + 9} ${y} H ${x + TABLE_W - 9} Q ${x + TABLE_W} ${y} ${x + TABLE_W} ${y + 9} V ${y + HEADER_H} Z`}
-                                    fill={t.color} fillOpacity={isLight ? 0.16 : 0.2} />
+                                    fill={t.color} fillOpacity={0.16} />
                                 <rect x={x} y={y} width={4} height={h} rx={2} fill={t.color} />
-                                <text x={x + 14} y={y + 19.5} fontSize={12.5} fontWeight={700} fill={isLight ? '#0f172a' : '#f1f5f9'}>{t.name}</text>
-                                <line x1={x} x2={x + TABLE_W} y1={y + HEADER_H} y2={y + HEADER_H} stroke={isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)'} />
+                                <text x={x + 14} y={y + 19.5} fontSize={12.5} fontWeight={700} fill={'#0f172a'}>{t.name}</text>
+                                <line x1={x} x2={x + TABLE_W} y1={y + HEADER_H} y2={y + HEADER_H} stroke={'rgba(15,23,42,0.1)'} />
                                 {t.columns.map((c, ci) => {
                                     const cy = y + HEADER_H + BODY_PAD + ci * ROW_H + ROW_H / 2;
-                                    const keyColor = c.key === 'PK' ? '#f59e0b' : '#22d3ee';
+                                    const keyColor = c.key === 'PK' ? '#d97706' : '#0891b2';
                                     return (
                                         <g key={c.name}>
                                             {c.key && (
@@ -126,8 +123,8 @@ const ERDiagram = ({ tables, relations }: { tables: Table[]; relations: Relation
                                                     <text x={x + 21} y={cy + 3.5} fontSize={8.5} fontWeight={800} textAnchor="middle" fill={keyColor}>{c.key}</text>
                                                 </>
                                             )}
-                                            <text x={x + 38} y={cy + 4} fontSize={11} fontWeight={c.key === 'PK' ? 700 : 500} fill={isLight ? '#1e293b' : '#e2e8f0'}>{c.name}</text>
-                                            <text x={x + TABLE_W - 10} y={cy + 4} fontSize={10} textAnchor="end" fill={isLight ? '#64748b' : '#94a3b8'}>{c.type}</text>
+                                            <text x={x + 38} y={cy + 4} fontSize={11} fontWeight={c.key === 'PK' ? 700 : 500} fill={'#1e293b'}>{c.name}</text>
+                                            <text x={x + TABLE_W - 10} y={cy + 4} fontSize={10} textAnchor="end" fill={'#64748b'}>{c.type}</text>
                                         </g>
                                     );
                                 })}
@@ -139,8 +136,8 @@ const ERDiagram = ({ tables, relations }: { tables: Table[]; relations: Relation
 
             {/* Legend */}
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2.5, mt: 2, justifyContent: 'center' }}>
-                <LegendItem label="Primary key"><KeyBadge text="PK" color="#f59e0b" /></LegendItem>
-                <LegendItem label="Foreign key"><KeyBadge text="FK" color="#22d3ee" /></LegendItem>
+                <LegendItem label="Primary key"><KeyBadge text="PK" color="#d97706" /></LegendItem>
+                <LegendItem label="Foreign key"><KeyBadge text="FK" color="#0891b2" /></LegendItem>
                 <LegendItem label="One-to-many">
                     <svg width="40" height="14" viewBox="0 0 40 14" aria-hidden>
                         <g fill="none" stroke={line} strokeWidth="1.4">

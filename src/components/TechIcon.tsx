@@ -1,5 +1,4 @@
 import { Box } from '@mui/material';
-import { useThemeMode } from '../theme/ThemeContext';
 
 /**
  * Inline SVG brand icon (simple-icons paths) — no image files needed.
@@ -19,16 +18,14 @@ interface TechIconProps {
     color?: string;
 }
 
-const TechIcon = ({ slug, size = 44, color = '#94a3b8' }: TechIconProps) => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
+const TechIcon = ({ slug, size = 44, color = '#64748b' }: TechIconProps) => {
     const path = ICON_PATHS[slug];
     if (!path) return null;
     return (
         <Box sx={{
             width: size, height: size,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: isLight ? '#475569' : color,
+            color: '#475569',
         }}>
             <svg viewBox="0 0 24 24" width={size * 0.7} height={size * 0.7} fill="currentColor" aria-label={slug}>
                 <path d={path} />

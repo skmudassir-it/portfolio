@@ -8,28 +8,25 @@ import ArchitectureDiagram from '../components/arch/ArchitectureDiagram';
 import FlowChart from '../components/arch/FlowChart';
 import ERDiagram from '../components/arch/ERDiagram';
 import { ArchIcon } from '../components/arch/icons';
-import { useThemeMode } from '../theme/ThemeContext';
 
 const gradientText = (g: string) => ({ background: g, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' });
 
 const Panel = ({ icon, eyebrow, title, caption, children, aside }: {
     icon: ReactNode; eyebrow: string; title: string; caption: string; children: ReactNode; aside?: ReactNode;
 }) => {
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
     return (
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }} transition={{ duration: 0.5 }}>
             <Card variant="outlined" sx={{
                 borderRadius: 4, p: { xs: 2, sm: 3, md: 4 }, mb: 4,
-                bgcolor: isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.03)',
-                borderColor: isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)',
+                bgcolor: 'rgba(255,255,255,0.85)',
+                borderColor: 'rgba(15,23,42,0.1)',
                 backdropFilter: 'blur(10px)',
             }}>
                 <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, justifyContent: 'space-between', gap: 2, mb: { xs: 3, md: 4 } }}>
                     <Box sx={{ display: 'flex', gap: 2, maxWidth: 760 }}>
                         <Box sx={{
                             width: 44, height: 44, borderRadius: 2, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            color: 'primary.main', bgcolor: isLight ? '#eef2ff' : 'rgba(129,140,248,0.12)',
+                            color: 'primary.main', bgcolor: '#eef2ff',
                         }}>
                             {icon}
                         </Box>
@@ -51,10 +48,8 @@ const Architecture = () => {
     const [params, setParams] = useSearchParams();
     const sys = getFlagship(params.get('system'));
     const other = flagshipSystems.find((s) => s.slug !== sys.slug)!;
-    const { resolved } = useThemeMode();
-    const isLight = resolved === 'light';
-    const cardBg = isLight ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.04)';
-    const cardBorder = isLight ? 'rgba(15,23,42,0.1)' : 'rgba(255,255,255,0.1)';
+    const cardBg = 'rgba(255,255,255,0.85)';
+    const cardBorder = 'rgba(15,23,42,0.1)';
 
     const select = (slug: string) => {
         setParams({ system: slug }, { replace: true });
@@ -65,8 +60,8 @@ const Architecture = () => {
         <Box sx={{ position: 'relative', minHeight: '100vh', bgcolor: 'background.default', overflow: 'hidden' }}>
             {/* blueprint grid background */}
             <Box aria-hidden sx={{
-                position: 'absolute', inset: 0, pointerEvents: 'none', opacity: isLight ? 0.6 : 1,
-                backgroundImage: `linear-gradient(${isLight ? 'rgba(79,70,229,0.06)' : 'rgba(129,140,248,0.06)'} 1px, transparent 1px), linear-gradient(90deg, ${isLight ? 'rgba(79,70,229,0.06)' : 'rgba(129,140,248,0.06)'} 1px, transparent 1px)`,
+                position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.6,
+                backgroundImage: `linear-gradient(${'rgba(79,70,229,0.06)'} 1px, transparent 1px), linear-gradient(90deg, ${'rgba(79,70,229,0.06)'} 1px, transparent 1px)`,
                 backgroundSize: '40px 40px',
                 maskImage: 'linear-gradient(to bottom, #000 0%, transparent 900px)',
                 WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, transparent 900px)',
@@ -79,7 +74,7 @@ const Architecture = () => {
                         Systems &amp; Architecture
                     </Typography>
                     <Typography variant="h2" sx={{ fontWeight: 900, fontSize: { xs: '2.3rem', md: '3.6rem' }, lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-                        Products I designed <Box component="span" sx={gradientText('linear-gradient(135deg,#818cf8,#22d3ee)')}>end to end</Box>
+                        Products I designed <Box component="span" sx={gradientText('linear-gradient(135deg,#4f46e5,#0891b2)')}>end to end</Box>
                     </Typography>
                     <Typography sx={{ color: 'text.secondary', mt: 2.5, fontSize: { xs: '1rem', md: '1.1rem' }, lineHeight: 1.7 }}>
                         Architecture, core workflows and data models for the two products I built and run in production.
@@ -95,7 +90,7 @@ const Architecture = () => {
                                 sx={{
                                     display: 'flex', alignItems: 'center', gap: 1.75, p: 2, borderRadius: 3, cursor: 'pointer', textAlign: 'left',
                                     font: 'inherit', color: 'text.primary',
-                                    bgcolor: active ? (isLight ? '#ffffff' : 'rgba(129,140,248,0.1)') : cardBg,
+                                    bgcolor: active ? ('#ffffff') : cardBg,
                                     border: '1.5px solid', borderColor: active ? s.accent : cardBorder,
                                     boxShadow: active ? `0 10px 30px -12px ${s.accent}` : 'none',
                                     transition: 'all 0.25s', '&:hover': { borderColor: s.accent },
@@ -130,7 +125,7 @@ const Architecture = () => {
                                 ))}
                             </Box>
                             <Button href={sys.url} target="_blank" rel="noopener noreferrer" variant="contained" endIcon={<ExternalLink size={16} />}
-                                sx={{ background: sys.gradient, color: '#0f172a', fontWeight: 800, borderRadius: 3, px: 3, py: 1.2 }}>
+                                sx={{ background: sys.gradient, color: '#ffffff', fontWeight: 800, borderRadius: 3, px: 3, py: 1.2 }}>
                                 Visit {sys.url.replace('https://', '')}
                             </Button>
                         </Box>
@@ -164,7 +159,7 @@ const Architecture = () => {
                             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: 'repeat(3, 1fr)', md: 'repeat(4, 1fr)', lg: 'repeat(6, 1fr)' }, gap: 1.5 }}>
                                 {sys.modules.map((m) => (
                                     <Box key={m.code} sx={{
-                                        p: 1.75, borderRadius: 2.5, border: `1px solid ${cardBorder}`, bgcolor: isLight ? '#fff' : 'rgba(15,23,42,0.6)',
+                                        p: 1.75, borderRadius: 2.5, border: `1px solid ${cardBorder}`, bgcolor: '#fff',
                                         transition: 'all 0.2s', '&:hover': { borderColor: sys.accent, transform: 'translateY(-2px)' },
                                     }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.25 }}>
@@ -187,8 +182,8 @@ const Architecture = () => {
                     <Panel icon={<Database size={22} />} eyebrow="03 · Database" title={sys.dataModel.title} caption={sys.dataModel.caption}
                         aside={
                             <Chip icon={<Database size={14} />} label={sys.dataModel.engine} sx={{
-                                alignSelf: 'flex-start', fontWeight: 800, color: '#34d399', bgcolor: 'rgba(52,211,153,0.1)', border: '1px solid rgba(52,211,153,0.35)',
-                                '& .MuiChip-icon': { color: '#34d399' },
+                                alignSelf: 'flex-start', fontWeight: 800, color: '#059669', bgcolor: 'rgba(5, 150, 105,0.1)', border: '1px solid rgba(5, 150, 105,0.35)',
+                                '& .MuiChip-icon': { color: '#059669' },
                             }} />
                         }>
                         <ERDiagram tables={sys.dataModel.tables} relations={sys.dataModel.relations} />
@@ -199,9 +194,9 @@ const Architecture = () => {
                         caption="The trade-offs and invariants that keep the system correct under real-world pressure.">
                         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', lg: 'repeat(3, 1fr)' }, gap: 2 }}>
                             {sys.decisions.map((d, i) => (
-                                <Box key={d.title} sx={{ p: 2.5, borderRadius: 3, border: `1px solid ${cardBorder}`, bgcolor: isLight ? '#fff' : 'rgba(15,23,42,0.6)', height: '100%' }}>
+                                <Box key={d.title} sx={{ p: 2.5, borderRadius: 3, border: `1px solid ${cardBorder}`, bgcolor: '#fff', height: '100%' }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
-                                        <Box sx={{ width: 38, height: 38, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sys.gradient, color: '#0f172a' }}>
+                                        <Box sx={{ width: 38, height: 38, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', background: sys.gradient, color: '#ffffff' }}>
                                             <ArchIcon name={d.icon} size={18} />
                                         </Box>
                                         <Typography sx={{ fontFamily: 'monospace', fontSize: '0.7rem', fontWeight: 800, color: 'text.secondary' }}>ADR-{String(i + 1).padStart(2, '0')}</Typography>
