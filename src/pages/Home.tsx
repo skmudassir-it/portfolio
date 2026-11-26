@@ -7,6 +7,7 @@ import TechMarquee from '../components/TechMarquee';
 import TechIcon from '../components/TechIcon';
 import RadarChart from '../components/RadarChart';
 import WorkflowInfographic from '../components/WorkflowInfographic';
+import FlagshipShowcase from '../components/arch/FlagshipShowcase';
 import { useThemeMode } from '../theme/ThemeContext';
 import {
     Card, CardContent, Chip, Stack, Box, Typography, Avatar, Button,
@@ -354,6 +355,9 @@ const Home = () => {
             {/* ===== TECH MARQUEE ===== */}
             <TechMarquee />
 
+            {/* ===== FLAGSHIP SYSTEMS (DockPass, AMS ERP) ===== */}
+            <FlagshipShowcase />
+
             {/* ===== BUSINESS IMPACT RADAR ===== */}
             <Box component="section" sx={{ position: 'relative', zIndex: 1, py: 8, px: 2 }}>
                 <Box sx={{ maxWidth: 800, mx: 'auto', mb: 5, textAlign: 'center' }}>
@@ -626,9 +630,9 @@ const Home = () => {
 
                     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)', lg: 'repeat(3, 1fr)' }, gap: 3 }}>
                         {[
+                            { name: 'DockPass', url: 'https://dockpass.org', image: '/flagship/dockpass-logo.webp', platform: 'Next.js · Warehouse security SaaS' },
+                            { name: 'AMS ERP', url: 'https://amserp.org', image: '/flagship/amserp-logo.svg', platform: 'Node.js · PostgreSQL · ERP suite' },
                             { name: 'Beauty and company', url: 'https://www.bandconline.com', image: '/projects/beauty_and_company.webp', platform: 'Shopify' },
-                            { name: 'Shop Hershe', url: 'https://shophershe.com', image: '/projects/shop_hershe.avif', platform: 'Shopify' },
-                            { name: 'Go Sticky Icky', url: 'https://gostickyicky.com', image: '/projects/Go_stickyIcky.avif', platform: 'Shopify' },
                         ].map((project, idx) => (
                             <motion.div key={idx} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}>
                                 <Card variant="outlined" sx={{

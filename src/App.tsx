@@ -16,6 +16,7 @@ const Publication = lazy(() => import('./pages/OtherPages').then(m => ({ default
 const Projects = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Projects })));
 const Certifications = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Certifications })));
 const Contact = lazy(() => import('./pages/OtherPages').then(m => ({ default: m.Contact })));
+const Architecture = lazy(() => import('./pages/Architecture'));
 
 // Loading fallback
 const PageLoader = () => (
@@ -41,6 +42,7 @@ function App() {
                             <Route path="/experience/:slug" element={<ExperienceDetail />} />
                             <Route path="/publication" element={<Publication />} />
                             <Route path="/projects" element={<Projects />} />
+                            <Route path="/architecture" element={<Architecture />} />
                             <Route path="/certifications" element={<Certifications />} />
                             <Route path="/contact" element={<Contact />} />
                             <Route path="/resume" element={<Resume />} />

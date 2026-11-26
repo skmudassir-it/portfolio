@@ -446,6 +446,25 @@ export const Publication = () => {
 
 export const Projects = () => {
     const projects = [
+        // ─── FLAGSHIP PRODUCTS (see /architecture) ──────────
+        {
+            name: "DockPass",
+            url: "https://dockpass.org",
+            platform: "Next.js · Warehouse security SaaS",
+            image: "/flagship/dockpass-logo.webp",
+            apps: "ID + face match · single-use QR passes · audit trail",
+            color: "from-cyan-500/10 to-transparent",
+            tags: ["Next.js", "Identity Verification", "RBAC", "SaaS"]
+        },
+        {
+            name: "AMS ERP",
+            url: "https://amserp.org",
+            platform: "Node.js · PostgreSQL · ERP suite",
+            image: "/flagship/amserp-logo.svg",
+            apps: "12 modules · real-time double-entry posting",
+            color: "from-indigo-500/10 to-transparent",
+            tags: ["Node.js", "PostgreSQL", "ERP", "Docker"]
+        },
         // ─── CLIENT PROJECTS ────────────────────────────────
         {
             name: "BSW Outlet",
@@ -1224,6 +1243,17 @@ export const Projects = () => {
     return (
         <div className="min-h-screen bg-light">
             <PageHeader title="Projects" subtitle="Engineering digital excellence across diverse platforms, from global e-commerce to custom CMS and non-profit portals." />
+            <div className="px-4">
+                <Link to="/architecture" className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl glass-morphism px-6 py-5 hover:border-primary/50 transition-all group">
+                    <div>
+                        <p className="text-xs font-black uppercase tracking-[0.2em] text-primary mb-1">Flagship systems</p>
+                        <p className="font-semibold">See the architecture, workflow diagrams and database design behind DockPass and AMS ERP.</p>
+                    </div>
+                    <span className="flex items-center gap-2 font-bold text-primary whitespace-nowrap">
+                        View architecture <span className="group-hover:translate-x-1 transition-transform">→</span>
+                    </span>
+                </Link>
+            </div>
             <section className="py-24 px-4">
                 <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {projects.map((project, i) => (

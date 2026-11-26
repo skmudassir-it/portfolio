@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Moon, Sun, Monitor, Home, GraduationCap, Briefcase, FolderGit2, FileText, Award, Mail, FileDown, ArrowRight } from 'lucide-react';
+import { Menu, X, Moon, Sun, Monitor, Home, GraduationCap, Briefcase, FolderGit2, FileText, Award, Mail, FileDown, ArrowRight, Network } from 'lucide-react';
 import { useThemeMode } from '../../theme/ThemeContext';
 
 const Navbar = () => {
@@ -14,6 +14,7 @@ const Navbar = () => {
         { name: 'Education', path: '/education', icon: <GraduationCap size={18} /> },
         { name: 'Experience', path: '/experience', icon: <Briefcase size={18} /> },
         { name: 'Projects', path: '/projects', icon: <FolderGit2 size={18} /> },
+        { name: 'Architecture', path: '/architecture', icon: <Network size={18} /> },
         { name: 'Publication', path: '/publication', icon: <FileText size={18} /> },
         { name: 'Certifications', path: '/certifications', icon: <Award size={18} /> },
         { name: 'Contact', path: '/contact', icon: <Mail size={18} /> },
@@ -55,7 +56,7 @@ const Navbar = () => {
                         </Link>
 
                         {/* Desktop Links */}
-                        <div className="hidden md:flex items-center space-x-7">
+                        <div className="hidden lg:flex items-center space-x-6">
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.name}
@@ -84,7 +85,7 @@ const Navbar = () => {
                         </div>
 
                         {/* Mobile: hamburger */}
-                        <div className="md:hidden flex items-center gap-3">
+                        <div className="lg:hidden flex items-center gap-3">
                             <button
                                 onClick={cycleMode}
                                 aria-label={`Theme: ${mode}`}
@@ -108,14 +109,14 @@ const Navbar = () => {
             {/* ===== MOBILE DRAWER — slides in from LEFT ===== */}
             {/* Overlay */}
             <div
-                className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-300 md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                className={`fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={() => setIsOpen(false)}
                 aria-hidden="true"
             />
 
             {/* Drawer */}
             <aside
-                className={`fixed top-0 left-0 h-full w-[300px] max-w-[85vw] z-[70] md:hidden glass-morphism flex flex-col transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
+                className={`fixed top-0 left-0 h-full w-[300px] max-w-[85vw] z-[70] lg:hidden glass-morphism flex flex-col transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : '-translate-x-full'}`}
                 style={{ borderRight: '1px solid rgba(255,255,255,0.1)', borderRadius: 0 }}
                 aria-label="Mobile navigation"
             >
